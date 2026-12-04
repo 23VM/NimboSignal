@@ -1751,7 +1751,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
       border: 1px solid var(--border) !important;
       border-radius: 20px !important;
       box-shadow: var(--shadow-3d-surface) !important;
-      transform-style: preserve-3d;
+      transform-style: flat !important;
       transition: transform 0.22s cubic-bezier(.22,.61,.36,1), box-shadow 0.22s ease, background 0.25s ease !important;
     }
 
@@ -2047,6 +2047,78 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
     .ns-video-fallback.show {
       display: flex;
     }
+</style>
+<script id="ns-v40-fmt">
+window.nsFmtTime12 = function(hhmm) {
+  const m = String(hhmm || '').match(/(\d{1,2}):(\d{2})/);
+  if (!m) return String(hhmm || '');
+  let h = parseInt(m[1], 10) % 24;
+  const min = m[2];
+  const suf = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return h12 + ':' + min + ' ' + suf;
+};
+window.nsFmtHour12 = function(h24) {
+  let h = ((Number(h24) || 0) % 24 + 24) % 24;
+  const suf = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return h12 + ':00 ' + suf;
+};
+</script>
+<style id="ns-v40-css">
+/* ===== NimboSignal v40 · parche de mapa, modales, clima rápido y Nimbo IA ===== */
+/* 1) Leaflet: el 3D preserve rompe las capas en móvil/WebView */
+.card,.ns-card,.welcome-box,.ns-box{transform-style:flat!important}
+.leaflet-container,.leaflet-pane,.leaflet-tile,.leaflet-marker-icon{transform-style:flat}
+body #nsMap,body.ns-m #nsMap{height:62vh!important;min-height:380px!important;width:100%;display:block!important;position:relative;isolation:isolate;background:#dfe8ee}
+#nsMap.leaflet-container{font-family:inherit}
+.ns-pin2{width:26px;height:26px;border-radius:50%;border:3px solid #fff;color:#fff;font:800 11px/20px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px rgba(0,0,0,.22),0 3px 10px rgba(0,0,0,.45);box-sizing:border-box;background:#14b8a6}
+.ns-pin2 span{display:block;line-height:20px;pointer-events:none}
+.ns-pin2.k2{animation:nsPinPulse 1.6s ease-out infinite}
+@keyframes nsPinPulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.65),0 3px 10px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 14px rgba(239,68,68,0),0 3px 10px rgba(0,0,0,.45)}}
+.ns-pop{font-size:.84rem;line-height:1.45;color:#10243a}
+.ns-pop h4{margin:.1rem 0 .25rem;font-size:.95rem}
+.ns-pop p{margin:.2rem 0}
+.ns-pop small{color:#5b6b7c}
+.ns-wxbtn{margin-top:.45rem;width:100%;border:0;border-radius:999px;padding:.5rem .8rem;font-weight:700;font-size:.8rem;background:#0e7490;color:#fff;cursor:pointer}
+.ns-wxout{margin-top:.4rem;font-size:.8rem}
+.leaflet-popup-content-wrapper{border-radius:14px}
+/* 2) Modales #nsAcc y #nsArt */
+#nsAcc .ns-box,#nsArt .ns-box{display:block}
+#nsAcc .ns-in{width:100%;box-sizing:border-box;margin:.35rem 0}
+#nsAccMsg{font-size:.82rem;min-height:1.2em;margin:.5rem 0;line-height:1.45}
+#nsAccSt{font-size:.88rem;line-height:1.55;margin:.6rem 0}
+#nsPP{margin-top:.6rem;min-height:4px}
+/* 3) Anti-desbordes y z-index */
+html{overflow-x:hidden}
+img,svg,canvas,video,iframe{max-width:100%}
+.card,.ns-card,.stack-list>*{min-width:0;max-width:100%}
+.ns-row{flex-wrap:wrap}
+pre,code{max-width:100%;overflow-x:auto}
+.leaflet-top,.leaflet-bottom{z-index:500}
+.ns-modal{z-index:10050}
+/* 4) Clima: barra de actualización */
+#nsWxBar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.45rem 0;font-size:.78rem;color:var(--text-muted,#7a8b9c)}
+#nsWxStamp{font-weight:600}
+#nsWxRefreshBtn{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--border,#2a3b4d);background:transparent;color:inherit;border-radius:999px;padding:.35rem .8rem;font-size:.78rem;font-weight:700;cursor:pointer;min-height:34px}
+#nsWxRefreshBtn[disabled]{opacity:.65;cursor:progress}
+#nsWxRefreshBtn.spin i{display:inline-block;animation:nsSpin .8s linear infinite}
+@keyframes nsSpin{to{transform:rotate(360deg)}}
+/* 5) Nimbo IA */
+#nimboTools{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .1rem}
+#nimboCtx{font-size:.76rem;color:var(--text-muted,#7a8b9c);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nimboClearBtn,.nimbo-chip{border:1px solid var(--border,#2a3b4d);background:transparent;color:inherit;border-radius:999px;padding:.42rem .85rem;font-size:.78rem;font-weight:700;cursor:pointer;min-height:36px;line-height:1.2}
+.nimbo-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.2rem 0 .3rem}
+.nimbo-chip:hover,#nimboClearBtn:hover{background:rgba(20,184,166,.14)}
+.nimbo-acts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.nimbo-acts button{border:0;border-radius:999px;padding:.45rem .85rem;font-size:.78rem;font-weight:700;background:#0e7490;color:#fff;cursor:pointer;min-height:34px}
+.nimbo-acts button.alt{background:#25a35a}
+.nimbo-typing{display:flex;align-items:center;gap:.5rem;font-size:.84rem;opacity:.9}
+.nimbo-typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;animation:nimboDot 1.1s infinite ease-in-out}
+.nimbo-typing i:nth-child(2){animation-delay:.18s}.nimbo-typing i:nth-child(3){animation-delay:.36s}
+@keyframes nimboDot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+#chatBox{overflow-wrap:anywhere;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){.ns-pin2.k2,.nimbo-typing i,#nsWxRefreshBtn.spin i{animation:none}}
 </style>
 </head>
 <body>
@@ -4324,7 +4396,7 @@ const tur=()=>{chips('#nsTf',[['Todos','all'],['Ríos y Balnearios','r'],['Playa
 const imp=()=>{chips('#nsCity',CIT.map(c=>[c[0],c[0]]),NS.pick,NS.city[0]);const d=ELN.find(r=>r[0]===NS.city[0]);$('#nsCityBox').innerHTML=d?`<div class="ns-card"><h3>${d[0]}: qué está ocurriendo</h3><p><small>${NS.tag||''}</small></p><p><b>Anomalías de lluvia:</b> ${d[1]}</p><p><b>Ríos y canales:</b> ${d[2]}</p><p><b>Sectores urbanos en riesgo:</b> ${d[3]}</p><p><b>Impacto agrícola:</b> ${d[4]}</p><p><b>Drenaje e infraestructura:</b> ${d[5]}</p><p><b>Acciones ciudadanas:</b></p><ul style="margin:.2rem 0 0 1.1rem;font-size:.85rem">${ACC.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'<div class="ns-card"><p>Ciudad global seleccionada: consulte el panorama global o elija una ciudad de Ecuador.</p></div>';chips('#nsGt',GL.map((g,i)=>[g[0],i]),i=>{NS.gt=i;imp()},NS.gt);const g=GL[NS.gt];$('#nsGb').innerHTML=`<div class="ns-card"><h3>${g[0]}</h3><p><b>Temperatura del mar / índice:</b> ${g[1]}</p><p><b>Lluvias y sequías:</b> ${g[2]}</p><p><b>Indicadores de preparación:</b> ${g[3]}</p><p><small>Fuentes: NOAA CPC, OMM. Los impactos son probabilidades, no certezas.</small></p></div>`};
 const news=()=>{chips('#nsNf',[['Mi región','mine'],['Todas (nacional y global)','all']],v=>{NS.nm=v;news()},NS.nm);const ec=CIT.some(c=>c[0]===NS.city[0]),k=ec?NS.city[0]:'Global';$('#nsNews').innerHTML=NEW.map((n,i)=>[n,i]).filter(([n])=>NS.nm==='all'||n[0]===k||(ec&&n[0]==='Ecuador')).map(([n,i])=>`<div class="ns-card"><span class="ns-b b${2-n[1]}">${SEV[n[1]]}</span><span class="ns-b b1">${n[0]}</span><h4>${n[4]}</h4><small>${n[2]} · ${n[3]}</small><p><button class="ns-chip" onclick="NS.art(${i})">Leer artículo completo</button></p></div>`).join('')||'<p>No hay noticias para esta región; use “Todas”.</p>'};
 NS.art=i=>{const n=NEW[i];$('#nsArtB').innerHTML=`<span class="ns-b b${2-n[1]}">${SEV[n[1]]}</span><span class="ns-b b1">${n[0]}</span><h3>${n[4]}</h3><small>${n[2]} · ${n[3]}</small><p style="font-size:.92rem">${n[5]}</p><p style="font-size:.75rem;opacity:.7">Resumen informativo elaborado por NimboSignal con base en guías y boletines públicos. La fuente indicada es una referencia para verificar; no es un comunicado oficial. Confirme siempre en los canales oficiales.</p>`;NS.op('nsArt')};
-NS.op=id=>$('#'+id).classList.add('on');NS.cl=id=>$('#'+id).classList.remove('on');
+NS.op=id=>{const e=$('#'+id);e&&e.classList.add('on')};NS.cl=id=>{const e=$('#'+id);e&&e.classList.remove('on')};
 NS.pick=n=>{const c=CIT.find(x=>x[0]===n)||CIT.find(x=>nsNorm(x[0])===nsNorm(n));if(!c)return;NS.city=c;NS.wx();NS.all();window.nsVeredicto&&nsVeredicto(c[0]+', Ecuador',c[1],c[2],true)};
 NS.sm=v=>{NS.sim=v===''?null:+v;NS.all()};
 NS.setCity=(name,la,lo,skipV)=>{const nm=String(name||'').split(',')[0].trim(),c=CIT.find(x=>nsNorm(x[0])===nsNorm(nm));if(!c&&!(isFinite(la)&&isFinite(lo)))return;NS.city=c||[nm,+la,+lo];NS.wx();NS.all();if(!skipV&&window.nsVeredicto){const k=NS.city;nsVeredicto(String(name||'').indexOf(',')>0?String(name).trim():(c?c[0]+', Ecuador':nm),isFinite(la)?+la:k[1],isFinite(lo)?+lo:k[2],true)}};
@@ -4338,7 +4410,7 @@ NS.rep=async()=>{if(!window.NSF)return;try{const l=await NSF.reps();$('#nsReps')
 NS.sendRep=async()=>{const m=$('#nsRm');if(!NS.user){m.textContent='Inicia sesión para enviar un reporte.';return NS.op('nsAcc')}const t=$('#nsRt').value.trim();if(!t){m.textContent='Escribe un detalle breve.';return}try{await NSF.rep({uid:NS.user.uid,calle:$('#nsRc').value,estado:$('#nsRe').value,texto:t});$('#nsRt').value='';m.textContent='Reporte enviado. ¡Gracias por ayudar!';NS.rep()}catch(e){m.textContent='No se pudo enviar el reporte.'}};
 const MC={R:'Ríos y Balnearios',T:'Turismo y Gastronomía',P:'Playas',C:'Colegios',V:'Calles inundadas'},SC=['#22c55e','#f59e0b','#ef4444'],EC=['#ef4444','#f59e0b','#22c55e'];
 const pois=()=>{const a=[],p=(c,r,h,col,i=2)=>a.push({c,n:r[0],la:+r[i],lo:+r[i+1],h,col});RIO.forEach(r=>p('R',r,riv(r),SC[Math.min(2,+r[4]+R())]));PLY.forEach(r=>p('P',r,bch(r),SC[Math.min(2,+r[4]+(R()==2?1:0))]));RST.forEach(r=>p('T',r,rst(r),'#38bdf8'));COL.forEach(r=>p('C',r,col(r),EC[eff(r[4])]));VIA.forEach(r=>p('V',r,via(r),EC[eff(r[4])]));return a};
-NS.map=()=>{if(!window.L||!$('#nsMap'))return;if(!NS.m){NS.m=L.map('nsMap').setView([-3.3256,-79.8069],12);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(NS.m);NS.lg=L.layerGroup().addTo(NS.m);$('#nsMc').innerHTML=Object.keys(MC).map(k=>`<button class="ns-chip on" data-k="${k}">${MC[k]}</button>`).join('');$('#nsMc').onclick=e=>{const b=e.target.closest('button');if(!b)return;NS.mf[b.dataset.k]^=1;b.classList.toggle('on');NS.mk()};$('#mapSearchInput').addEventListener('input',NS.mk)}NS.mk();[100,400,900].forEach(t=>setTimeout(()=>NS.m.invalidateSize(),t))};
+NS.map=()=>{if(!window.L||!$('#nsMap'))return;if(!NS.m){NS.m=L.map('nsMap').setView([-3.3256,-79.8069],12);(window.nsMakeTiles?window.nsMakeTiles(NS.m):L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(NS.m));NS.lg=L.layerGroup().addTo(NS.m);$('#nsMc').innerHTML=Object.keys(MC).map(k=>`<button class="ns-chip on" data-k="${k}">${MC[k]}</button>`).join('');$('#nsMc').onclick=e=>{const b=e.target.closest('button');if(!b)return;NS.mf[b.dataset.k]^=1;b.classList.toggle('on');NS.mk()};$('#mapSearchInput').addEventListener('input',NS.mk)}NS.mk();[100,400,900].forEach(t=>setTimeout(()=>NS.m.invalidateSize(),t))};
 NS.mk=()=>{if(!NS.m)return;NS.lg.clearLayers();const q=($('#mapSearchInput').value||'').toLowerCase();pois().filter(p=>NS.mf[p.c]&&p.n.toLowerCase().includes(q)).forEach(p=>L.marker([p.la,p.lo],{icon:L.divIcon({className:'',html:`<div class="ns-pin" style="background:${p.col}"></div>`,iconSize:[18,18]})}).bindPopup(`<div style="min-width:210px;max-width:270px">${p.h}</div>`).addTo(NS.lg))};
 window.focusMapPoint=async(label,la,lo,z,btn)=>{if(btn){document.querySelectorAll('#mapPointsRow .btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}NS.map();NS.m&&NS.m.setView([la,lo],z);const l=$('#mapLocationLabel');if(l)l.textContent=label;try{const j=await nsOM(la,lo);$('#mapWeatherTag').textContent=`${interpretWeatherCode(j.current.weather_code).label} • ${Math.round(j.current.temperature_2m)}°C`}catch(e){$('#mapWeatherTag').textContent='Sin conexión con el clima'}};
 NS.flood=async q=>{const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ec&accept-language=es&q='+encodeURIComponent(q))).json();if(!j[0])return null;const la=+j[0].lat,lo=+j[0].lon,w=await nsOM(la,lo),mm=w.current.precipitation||0,pp=w.rain6;return{name:j[0].display_name.split(',').slice(0,2).join(','),la,lo,mm,pp,t:Math.round(w.current.temperature_2m),lv:mm>=5||pp>=85?2:mm>=1||pp>=60?1:0}};
@@ -4493,7 +4565,7 @@ NS.renderProf=bad=>{
  const im=b.querySelector('img');if(im)im.onerror=()=>NS.renderProf(true);
 };
 NS.renderUser=()=>{NS.renderProf();NS.renderPay()};
-NS.acc=()=>{window.closeMobileDrawer&&closeMobileDrawer();const sb=$('#webSidebar');sb&&sb.classList.remove('open');NS.op('nsAcc');NS.renderAcc();if(window.paypal&&!NS.pp){NS.pp=1;paypal.Buttons(NS.ppOpts()).render('#nsPP')}else if(!window.paypal)$('#nsPP').textContent='PayPal no está disponible en este momento.'};
+NS.acc=()=>{window.closeMobileDrawer&&closeMobileDrawer();const sb=$('#webSidebar');sb&&sb.classList.remove('open');NS.op('nsAcc');NS.renderAcc();if(window.paypal&&!NS.pp){NS.pp=1;Promise.resolve(paypal.Buttons(NS.ppOpts()).render('#nsPP')).catch(()=>{})}else if(!window.paypal)$('#nsPP').textContent='PayPal no está disponible en este momento.'};
 /* ===== NimboSignal: Calles / Colegios / Mis Lugares (datos en vivo Open-Meteo + reportes Firestore) ===== */
 const CTS=["Pasaje", "Machala", "Santa Rosa", "Huaquillas", "Arenillas", "El Guabo", "Piñas", "Zaruma", "Portovelo", "Atahualpa", "Balsas", "Chilla", "Las Lajas", "Marcabelí", "Guayaquil", "Samborondón", "Durán", "Milagro", "Daule", "General Villamil Playas", "Quito", "Sangolquí", "Cayambe", "Machachi", "Cuenca", "Gualaceo", "Paute", "Azogues", "La Troncal", "Ambato", "Baños de Agua Santa", "Riobamba", "Latacunga", "Guaranda", "Ibarra", "Otavalo", "Tulcán", "Portoviejo", "Manta", "Chone", "Bahía de Caráquez", "Montecristi", "Jipijapa", "El Carmen", "Esmeraldas", "Atacames", "Santo Domingo", "Babahoyo", "Quevedo", "Salinas", "Santa Elena", "La Libertad", "Loja", "Catamayo", "Tena", "Puyo", "Nueva Loja", "Francisco de Orellana", "Macas", "Zamora", "Puerto Ayora", "Puerto Baquerizo Moreno"],pad2=n=>String(n).padStart(2,'0');
 const km=(a,b,c,d)=>Math.hypot((a-c)*111,(b-d)*111*Math.cos(a*Math.PI/180));
@@ -4590,7 +4662,7 @@ const isPro=()=>!!(NS.prem.lifetime||NS.prem.premiumUntil>Date.now()),m2=t=>{con
 const zn=(la,lo)=>{let b='',d=1e9;CIT.forEach(c=>{const k=km(la,lo,c[1],c[2]);if(k<d){d=k;b=c[0]}});return d<=40?b:'Otra zona'};
 ml.gate=()=>{const p=isPro(),a=$('#mlLock'),b=$('#mlPro');if(a)a.style.display=p?'none':'block';if(b)b.style.display=p?'block':'none';return p};
 ml.ui=()=>{ml.gate();const h=$('#mlHr');if(h)h.value=ml.cfg.hr;setInterval(()=>{if(isPro()&&ml.cfg.on&&ml.pl.length)ml.chk('auto')},6e5);setInterval(()=>{if(!isPro()||!ml.cfg.on||!ml.pl.length)return;const d=new Date(),k=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();if(pad2(d.getHours())+':'+pad2(d.getMinutes())===ml.cfg.hr&&ml.cfg.day!==k){ml.cfg.day=k;ml.sv();ml.chk('daily')}},3e4)};
-ml.map=()=>{if(!window.L||!$('#mlMap'))return;if(ml.m)return ml.m.invalidateSize();ml.m=L.map('mlMap').setView([-3.3256,-79.8069],13);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(ml.m);ml.lg=L.layerGroup().addTo(ml.m);ml.m.on('click',e=>ml.pick(e.latlng.lat,e.latlng.lng));[100,500,1200].forEach(t=>setTimeout(()=>ml.m&&ml.m.invalidateSize(),t))};
+ml.map=()=>{if(!window.L||!$('#mlMap'))return;if(ml.m)return ml.m.invalidateSize();ml.m=L.map('mlMap').setView([-3.3256,-79.8069],13);(window.nsMakeTiles?window.nsMakeTiles(ml.m):L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(ml.m));ml.lg=L.layerGroup().addTo(ml.m);ml.m.on('click',e=>ml.pick(e.latlng.lat,e.latlng.lng));[100,500,1200].forEach(t=>setTimeout(()=>ml.m&&ml.m.invalidateSize(),t))};
 ml.show=()=>{if(!ml.gate())return;ml.map();const o=$('#mlOn');if(o)o.checked=!!(ml.cfg.on&&window.Notification&&Notification.permission==='granted');ml.render();ml.live();ml.pull()};
 ml.pick=(la,lo,label)=>{ml.sel={la,lo};$('#mlCo').textContent=la.toFixed(5)+', '+lo.toFixed(5);if(label&&!$('#mlName').value)$('#mlName').value=String(label).slice(0,80);if(ml.m){if(ml.sm)ml.sm.setLatLng([la,lo]);else ml.sm=L.marker([la,lo]).addTo(ml.m);ml.m.setView([la,lo],Math.max(ml.m.getZoom(),16))}};
 ml.search=async e=>{e.preventDefault();const q=$('#mlQ').value.trim(),o=$('#mlRes');if(!q)return;o.textContent='Buscando…';try{const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=ec&accept-language=es&q='+encodeURIComponent(q))).json();ml.rs=j;o.innerHTML=j.length?j.map((x,i)=>`<button type="button" class="ns-chip" data-i="${i}">${esc(x.display_name.split(',').slice(0,3).join(','))}</button>`).join(''):'No se encontraron resultados.';o.onclick=ev=>{const b=ev.target.closest('button');if(b){const x=ml.rs[b.dataset.i];ml.pick(+x.lat,+x.lon,x.display_name.split(',')[0])}}}catch(x){o.textContent='No se pudo buscar. Revisa tu conexión.'}};
@@ -4743,6 +4815,41 @@ onAuthStateChanged(auth,u=>window.NS&&NS.auth(u));
   </script>
 
 
+<!-- ===== v40: modales #nsAcc (Entrar / Mi Cuenta) y #nsArt (Leer artículo completo) ===== -->
+<div class="ns-modal" id="nsAcc" role="dialog" aria-modal="true" aria-labelledby="nsAccTitle">
+  <div class="ns-card ns-box">
+    <div class="ns-row" style="justify-content:space-between; margin-top:0;">
+      <h3 id="nsAccTitle" style="margin:0;">Entrar / Mi Cuenta</h3>
+      <button type="button" class="ns-chip" onclick="NS.cl('nsAcc')">Cerrar</button>
+    </div>
+    <p id="nsAccSt">Sin sesión iniciada.</p>
+    <div id="nsLog" style="display:block;">
+      <input class="ns-in" id="nsEm" type="email" inputmode="email" autocomplete="email" placeholder="Correo electrónico" />
+      <input class="ns-in" id="nsPw" type="password" autocomplete="current-password" placeholder="Contraseña (mínimo 6 caracteres)" />
+      <div class="ns-row">
+        <button type="button" class="ns-chip on" onclick="NS.sign(0)">Entrar</button>
+        <button type="button" class="ns-chip" onclick="NS.sign(1)">Crear cuenta</button>
+        <button type="button" class="ns-chip" onclick="NS.sign(2)">Google</button>
+      </div>
+    </div>
+    <p id="nsAccMsg" role="status" aria-live="polite"></p>
+    <div class="ns-row">
+      <button type="button" class="ns-chip" id="nsOut" style="display:none;" onclick="window.NSF&&NSF.out&&NSF.out().then(function(){NS.msg('Sesión cerrada.',1)}).catch(function(){NS.msg('No se pudo cerrar la sesión.',0)})">Cerrar sesión</button>
+      <button type="button" class="ns-chip on" id="nsTr" onclick="NS.trial()">Activar 15 días gratis</button>
+    </div>
+    <div id="nsPP"></div>
+  </div>
+</div>
+<div class="ns-modal" id="nsArt" role="dialog" aria-modal="true" aria-labelledby="nsArtTitle">
+  <div class="ns-card ns-box">
+    <div class="ns-row" style="justify-content:space-between; margin-top:0;">
+      <h3 id="nsArtTitle" style="margin:0;">Artículo completo</h3>
+      <button type="button" class="ns-chip" onclick="NS.cl('nsArt')">Cerrar</button>
+    </div>
+    <div id="nsArtB"></div>
+  </div>
+</div>
+
 <div class="ns-modal" id="nsShareModal">
   <div class="ns-card ns-box">
     <div class="ns-row" style="justify-content:space-between; margin-top:0;">
@@ -4792,6 +4899,8 @@ onAuthStateChanged(auth,u=>window.NS&&NS.auth(u));
     // 2. VENTANA SECA INTELIGENTE + DESPLEGABLE CLIMA HORA POR HORA (AM / PM)
     const dryCache = {};
     let dryTok = 0;
+
+    window.nsUpdateDryWindow = function (cityName, lat, lon) { var a = window.NS_ACTIVE || {}; return updateDryWindow(cityName || a.name || 'Pasaje', lat != null ? lat : a.lat, lon != null ? lon : a.lon); };
 
     window.nsToggleDryHourly = function() {
       const panel = $('#nsDryHourlyPanel');
@@ -6573,6 +6682,7 @@ onAuthStateChanged(auth,u=>window.NS&&NS.auth(u));
       { name: 'París (Torre Eiffel y Louvre)', place: 'París, Francia', scope: 'Internacional (Europa)', lat: 48.8584, lon: 2.2945, desc: 'Monumentos icónicos, museos de arte y paseos junto al río Sena.', gear: 'Calzado urbano cómodo, chaqueta ligera y paraguas compacto.' },
       { name: 'Tokio (Shibuya, Asakusa y Monte Fuji)', place: 'Tokio, Japón', scope: 'Internacional (Asia)', lat: 35.6762, lon: 139.6503, desc: 'Templos tradicionales, barrios tecnológicos y gastronomía japonesa.', gear: 'Calzado cómodo para caminar, paraguas plegable y tarjeta de transporte.' }
     ];
+    window.NS_TOUR = TOURISM_DB;
 
     function getAllStreets() {
       const list = [];
@@ -7000,5 +7110,749 @@ onAuthStateChanged(auth,u=>window.NS&&NS.auth(u));
   })();
   </script>
 
+<script id="ns-v36-ai-engine">
+(function () {
+  'use strict';
+  const norm = s => window.nsNorm(s == null ? '' : s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const mem = window.nsChatMemory = { city: null, last: null, kind: null, topic: null, history: [] };
+  const STOP = new Set('el la los las de del en y o a al un una que es hay para por con sin como esta estan hoy manana clima tiempo llueve lluvia colegio colegios unidad educativa escuela calle calles avenida av via rio playa balneario turismo sector donde puedo comer restaurante cuanto cual'.split(' '));
+  const rows = k => ((window.NS_DATA && window.NS_DATA[k]) || '').split('\n').filter(Boolean).map(l => l.split('|'));
+  let IDX = null;
+  function index() {
+    if (IDX) return IDX;
+    const a = [];
+    (window.NS_CIT || []).forEach(r => a.push({ kind: 'city', name: r[0], la: +r[1], lo: +r[2], city: r[0] }));
+    (window.NS_COL || rows('s')).forEach(r => a.push({ kind: 'school', name: r[0], city: r[1], la: +r[2], lo: +r[3], lv: +r[4], ref: r[5] || '' }));
+    (window.NS_VIA || rows('v')).forEach(r => a.push({ kind: 'street', name: r[0], city: r[1], la: +r[2], lo: +r[3], lv: +r[4], alt: r[5] || '' }));
+    (window.NS_RIO || rows('r')).forEach(r => a.push({ kind: 'water', sub: 'río o balneario', name: r[0], city: r[1], la: +r[2], lo: +r[3], lv: +r[4], desc: r[5] || '' }));
+    (window.NS_PLY || rows('p')).forEach(r => a.push({ kind: 'water', sub: 'playa', name: r[0], city: r[1], la: +r[2], lo: +r[3], lv: +r[4], desc: r[5] || '' }));
+    (window.NS_RST || rows('t')).forEach(r => a.push({ kind: 'food', name: r[0], city: r[1], la: +r[2], lo: +r[3], dish: r[4] || '', tip: r[5] || '' }));
+    (window.NS_TOUR || []).forEach(t => a.push({ kind: 'tour', name: t.name, city: t.place, la: t.lat, lo: t.lon, desc: t.desc, gear: t.gear }));
+    rows('g').forEach(r => a.push({ kind: 'city', name: r[0] + ', ' + r[1], la: +r[3], lo: +r[4], city: r[0] }));
+    IDX = a.filter(e => isFinite(e.la) && isFinite(e.lo));
+    return IDX;
+  }
+  function find(q, kinds) {
+    const toks = q.split(' ').filter(t => t.length > 2 && !STOP.has(t));
+    if (!toks.length) return null;
+    let best = null, bs = 0;
+    index().forEach(e => {
+      if (kinds && !kinds.includes(e.kind)) return;
+      const n = norm(e.name), hay = ' ' + n + ' ' + norm(e.city || '') + ' ';
+      const frac = toks.filter(t => hay.includes(' ' + t)).length / toks.length;
+      if (frac < 0.6) return;
+      const sc = frac * 10 + (n && (' ' + q + ' ').includes(' ' + n + ' ') ? 5 : 0) + n.length / 100;
+      if (sc > bs) { bs = sc; best = e; }
+    });
+    return best;
+  }
+  let CN = null;
+  const cityNames = () => CN || (CN = new Set(index().filter(e => e.kind === 'city').map(e => norm(e.name))));
+  function findStrong(q, kinds) {
+    let best = null, bl = 0;
+    index().forEach(e => {
+      if (e.kind === 'city' || (kinds && !kinds.includes(e.kind))) return;
+      const n = norm(e.name).replace(/^(unidad educativa|colegio|escuela) /, '');
+      if (cityNames().has(n)) return;
+      if (n.length >= 6 && (' ' + q + ' ').includes(' ' + n + ' ') && n.length > bl) { bl = n.length; best = e; }
+    });
+    return best;
+  }
+  const lvl = w => (w.mm >= 4 || w.pp >= 80) ? 2 : (w.mm >= 0.4 || w.pp >= 50) ? 1 : 0;
+  const wxLine = w => `${w.info && w.info.emoji ? w.info.emoji + ' ' : ''}${esc((w.info && w.info.label) || 'Clima')} · ${w.t}°C (sensación ${w.ap}°C) · humedad ${w.hum}% · viento ${w.wind} km/h · lluvia ${w.mm} mm/h · prob. 6 h: ${w.pp}%`;
+  const mapBtn = e => `<br><button class="btn btn-outline" data-n="${esc(e.name)}" data-la="${e.la}" data-lo="${e.lo}" onclick="showSection('sec-mapa');focusMapPoint(this.dataset.n,+this.dataset.la,+this.dataset.lo,16,null)">📍 Ver en el mapa</button>`;
+  const cache = {};
+  async function jget(url) {
+    if (cache[url] && Date.now() - cache[url].t < 300000) return cache[url].v;
+    const v = await (await fetch(url)).json();
+    cache[url] = { t: Date.now(), v };
+    return v;
+  }
+  async function forecast(la, lo) {
+    return jget(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&hourly=precipitation,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum&forecast_days=3&timezone=auto`);
+  }
+  async function rainWindow(la, lo) {
+    const f = await forecast(la, lo), h = f.hourly, now = Date.now();
+    let from = null, peak = 0;
+    for (let i = 0; i < h.time.length && i < 30; i++) {
+      if (new Date(h.time[i]).getTime() < now - 3600000) continue;
+      const mm = h.precipitation[i] || 0, p = h.precipitation_probability[i] || 0;
+      if ((mm >= 0.3 || p >= 60) && from === null) from = h.time[i].slice(11, 16);
+      peak = Math.max(peak, mm);
+    }
+    const inten = peak >= 7.6 ? 'fuerte' : peak >= 2.5 ? 'moderada' : 'ligera';
+    return { from, peak, inten };
+  }
+  const hhmm = s => (window.nsFmtTime12 ? window.nsFmtTime12(s) : s);
+  async function tomorrow(e, off) {
+    const f = await forecast(e.la, e.lo), d = f.daily, i = off || 1;
+    const pp = d.precipitation_probability_max[i] || 0, mm = +(d.precipitation_sum[i] || 0).toFixed(1);
+    const day = new Date(d.time[i] + 'T12:00:00').toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'long' });
+    const head = (pp >= 60 || mm >= 5) ? `Sí, ${off === 2 ? 'pasado mañana' : 'mañana'} se espera lluvia en ${esc(e.name)}` : pp >= 35 ? `Posiblemente llueva ${off === 2 ? 'pasado mañana' : 'mañana'} en ${esc(e.name)} (lluvia aislada)` : `No, ${off === 2 ? 'pasado mañana' : 'mañana'} se ve mayormente seco en ${esc(e.name)}`;
+    return `<strong>${head}.</strong><br>• ${esc(day)}: ${Math.round(d.temperature_2m_min[i])}°–${Math.round(d.temperature_2m_max[i])}°C, probabilidad de lluvia ${pp}%, acumulado estimado ${mm} mm.`;
+  }
+  function remember(e, wx) {
+    mem.last = e; mem.kind = e.kind;
+    if (e.kind === 'city') mem.city = e.name; else if (e.city) mem.city = String(e.city).split(',')[0].trim();
+    mem.history.push({ n: e.name, k: e.kind, t: Date.now() });
+    if (mem.history.length > 12) mem.history.shift();
+  }
+  async function answerEntity(e) {
+    const w = await window.nsWx(e.la, e.lo), L = lvl(w);
+    remember(e, w);
+    let head, body = '';
+    if (e.kind === 'school') {
+      head = L === 2 || (L === 1 && e.lv === 1) ? `Con este clima conviene estar atento: en ${esc(e.name)} puede haber alerta preventiva y el Distrito Educativo puede indicar modalidad no presencial` : L === 1 ? `Sí, hay clases normales en ${esc(e.name)}, pero sal con precaución por la lluvia` : `Sí, hay clases normales en ${esc(e.name)}; no hay novedades meteorológicas`;
+      const near = index().filter(s => s.kind === 'street' && norm(s.city) === norm(e.city)).map(s => ({ s, d: Math.hypot((s.la - e.la) * 111, (s.lo - e.lo) * 111) })).sort((a, b) => a.d - b.d).slice(0, 3);
+      body = `<br>• Ubicación: ${esc(e.ref)} (GPS ${e.la.toFixed(5)}, ${e.lo.toFixed(5)})` + (near.length ? '<br>• Vías cercanas: ' + near.map(n => `${esc(n.s.name)} (alterna: ${esc(n.s.alt)})`).join('; ') : '');
+    } else if (e.kind === 'street') {
+      head = L === 2 || (L === 1 && e.lv === 1 && w.pp >= 70) ? `Evita ${esc(e.name)}; usa ${esc(e.alt)}` : L === 1 ? `Puedes pasar por ${esc(e.name)} con precaución; si se acumula agua, usa ${esc(e.alt)}` : `Sí, ${esc(e.name)} está transitable ahora`;
+      body = `<br>• Ruta alterna: ${esc(e.alt)}`;
+    } else if (e.kind === 'water') {
+      const f = Math.min(2, (e.lv || 0) + (w.mm >= 3 || w.pp >= 75 ? 2 : w.mm >= 0.4 || w.pp >= 45 ? 1 : 0));
+      head = f === 0 ? `Sí, ${esc(e.name)} está bien para visitar hoy, con precaución normal` : f === 1 ? `Puedes ir a ${esc(e.name)} con cuidado: vigila caudal u oleaje y la lluvia` : `Hoy no recomiendo ir a ${esc(e.name)}: riesgo alto por lluvia, caudal u oleaje`;
+      body = `<br>• ${esc(e.desc)}`;
+    } else if (e.kind === 'food') {
+      head = L >= 1 ? `Sí puedes ir a ${esc(e.name)}, pero prioriza mesas bajo techo` : `Sí, buen momento para ir a ${esc(e.name)}`;
+      body = `<br>• Especialidad: ${esc(e.dish)}<br>• ${esc(e.tip)}`;
+    } else if (e.kind === 'tour') {
+      head = lvl(w) >= 1 ? `Se puede visitar ${esc(e.name)}, pero lleva impermeable y confirma horarios` : `Sí, hoy hay buen clima para visitar ${esc(e.name)}`;
+      body = `<br>• ${esc(e.desc)}<br>• Lleva: ${esc(e.gear)}`;
+    } else {
+      let rw = null; try { rw = await rainWindow(e.la, e.lo); } catch (x) {}
+      head = rw && rw.from ? `Hoy habrá lluvia ${rw.inten} en ${esc(e.name)} desde las ${hhmm(rw.from)}` : L >= 1 ? `Ahora hay posibilidad de lluvia en ${esc(e.name)}` : `Hoy no se espera lluvia relevante en ${esc(e.name)}`;
+    }
+    return `<strong>${head}.</strong><br>${wxLine(w)}${body}${mapBtn(e)}`;
+  }
+  async function place(txt) {
+    const q = norm(txt);
+    const e = find(q, ['city', 'water', 'tour']) || find(q, ['school']);
+    if (e) return e;
+    try {
+      const g = await jget(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(txt.trim())}&count=1&language=es&format=json`);
+      if (g.results && g.results[0]) { const p = g.results[0]; return { kind: 'city', name: p.name + (p.country ? ', ' + p.country : ''), la: p.latitude, lo: p.longitude, city: p.name }; }
+    } catch (x) {}
+    return null;
+  }
+  async function compare(question, q) {
+    let t = question.replace(/[¿?¡!.]/g, ' ').replace(/\b(compara(r)?|el clima de|clima de|clima en|qu[eé] (est[aá]|es) mejor|cu[aá]l (est[aá]|es) mejor|mejor hoy|hoy|entre)\b/gi, ' ');
+    const parts = t.split(/\s+(?:vs\.?|versus|contra|o|y)\s+/i).map(s => s.trim()).filter(Boolean);
+    if (parts.length < 2) return null;
+    const a = await place(parts[0]), b = await place(parts[1]);
+    if (!a || !b) return null;
+    const [wa, wb] = await Promise.all([window.nsWx(a.la, a.lo), window.nsWx(b.la, b.lo)]);
+    const sc = w => w.mm * 3 + w.pp / 20 + w.wind / 25 + Math.max(0, w.t - 31) * 0.6 + Math.max(0, 18 - w.t) * 0.3;
+    const sa = sc(wa), sb = sc(wb), d = Math.abs(sa - sb);
+    const win = sa <= sb ? a : b, wl = sa <= sb ? wa : wb;
+    remember(win, wl);
+    const head = d < 0.6 ? `Hoy ${esc(a.name)} y ${esc(b.name)} están parecidos; elige la más cercana` : `Hoy está mejor ${esc(win.name)}: ${wl.mm < 0.4 && wl.pp < 50 ? 'menos probabilidad de lluvia' : 'condiciones menos adversas'} y ${wl.t}°C`;
+    return `<strong>${head}.</strong><br>• <strong>${esc(a.name)}:</strong> ${wxLine(wa)}<br>• <strong>${esc(b.name)}:</strong> ${wxLine(wb)}`;
+  }
+  const KB = [
+    [/ecu ?911|numero.*emergencia|telefono.*emergencia|a quien llamo|bomberos|cruz roja|inamhi|inocar|gestion de riesgos/, `<strong>Para emergencias en Ecuador, llama al 911 (ECU 911).</strong><br>• Policía 101, Bomberos 102 y Cruz Roja 131 siguen funcionando como líneas directas.<br>• El Servicio Nacional de Gestión de Riesgos y Emergencias emite alertas y boletines oficiales.<br>• INAMHI publica pronósticos y alertas hidrometeorológicas; INOCAR, tablas de mareas y avisos marítimos.`],
+    [/inundaci.*(que hago|protocolo|como actuo|recomend)|que hago.*inundaci|durante.*inundaci/, `<strong>Si hay inundación, sube a un lugar alto y no cruces el agua.</strong><br>• Desconecta la energía y el gas si puedes hacerlo sin mojarte.<br>• Lleva documentos, medicinas, linterna y agua en una mochila.<br>• No camines ni conduzcas por agua en movimiento: 15 cm pueden arrastrar a una persona y 30 cm a un auto.<br>• Llama al 911 y sigue las indicaciones del COE cantonal.`],
+    [/tormenta electrica|\brayos?\b|relampago|truenos/, `<strong>En tormenta eléctrica, entra a un edificio cerrado o a un vehículo y aléjate del agua.</strong><br>• Evita árboles solitarios, postes, techos y descampados.<br>• Si ves el relámpago y oyes el trueno en menos de 30 s, la tormenta está cerca: espera 30 minutos tras el último trueno.<br>• Desconecta equipos y no uses teléfono con cable.`],
+    [/deslave|derrumbe|deslizamiento|movimiento en masa/, `<strong>Ante señales de deslave, aléjate de la ladera y avisa al 911.</strong><br>• Señales: grietas nuevas, agua turbia en quebradas, árboles inclinados, ruidos del terreno.<br>• Evita vías de montaña tras lluvias prolongadas: el suelo saturado se desprende horas después.`],
+    [/crecida|creciente|rio.*(sube|desborda|cordillera)|jubones|pastaza|tomebamba|esmeraldas.*rio/, `<strong>Los ríos de cordillera pueden crecer en minutos aunque en tu zona no llueva.</strong><br>• Jubones, Pastaza, Tomebamba y Esmeraldas reaccionan a la lluvia en las partes altas.<br>• Señales: agua turbia, ramas y troncos arrastrados, ruido más fuerte, subida repentina del nivel.<br>• Si notas esas señales, sal de la ribera de inmediato y no vuelvas a cruzar.`],
+    [/suspension de clases|se suspenden|cuando (se )?suspenden|modalidad virtual|no presencial|ministerio de educacion|criterio.*clases/, `<strong>La suspensión de clases la define la autoridad, no la app.</strong><br>• Ante alertas naranja o roja, o si el plantel se anega, el Ministerio de Educación y el COE pueden pasar a modalidad no presencial o suspender la jornada.<br>• Confirma siempre con tu Distrito Educativo o la institución por canales oficiales. Nimbo IA te da el clima del plantel para decidir con tiempo.`],
+    [/moto electrica|motocicleta|\bmoto\b|scooter/, `<strong>En lluvia con moto, reduce la velocidad y frena progresivamente.</strong><br>• Evita pintura vial, rieles y tapas de alcantarilla: resbalan mucho.<br>• En motos eléctricas no cruces charcos profundos: el agua sobre el nivel de la batería o el controlador puede dañarlos, aunque tengan protección IP; revisa el manual.<br>• Aumenta la distancia de seguimiento y usa casco con visor limpio y ropa reflectiva.`],
+    [/\bconducir\b|\bmanejar\b|\bauto\b|\bcarro\b|\bvehiculo\b|seguridad vial/, `<strong>Con lluvia, baja la velocidad y triplica la distancia de frenado.</strong><br>• Enciende luces bajas, no uses luces de emergencia en marcha.<br>• Si hay aquaplaning, suelta el acelerador y no frenes de golpe.<br>• No entres a calles anegadas: el agua puede ocultar huecos y apagar el motor.`],
+    [/peaton|caminar bajo la lluvia|cruzar la calle/, `<strong>Como peatón, usa calzado con agarre y evita cruzar donde corre agua.</strong><br>• No pises tapas de alcantarilla ni cables caídos; camina por zonas altas y bien iluminadas.`],
+    [/el nino|la nina|enos|oscilacion del sur/, `<strong>El Niño es un calentamiento anormal del Pacífico ecuatorial; La Niña es el enfriamiento opuesto (ENOS).</strong><br>• En la Costa ecuatoriana, El Niño tiende a traer lluvias por encima de lo normal; La Niña suele asociarse a menos lluvia en la Costa y cambios en la Sierra.<br>• Son tendencias, no garantías: sigue los boletines de INAMHI y del ENFEN.`],
+    [/probabilidad de lluvia|que significa.*(70|%)|porcentaje de lluvia/, `<strong>La probabilidad de lluvia indica qué tan seguro es que llueva en el punto, no cuánto va a llover.</strong><br>• 70 % significa que en 7 de cada 10 situaciones similares llovió algo medible.<br>• Para cantidad, mira los mm: 1 mm equivale a 1 litro por m².`],
+    [/mm ?h|milimetro|intensidad de (la )?lluvia/, `<strong>Los mm/h miden la intensidad de la lluvia.</strong><br>• Menos de 2,5 mm/h: ligera. 2,5–7,6: moderada. 7,6–50: fuerte. Más de 50: violenta.<br>• Con más de 7 mm/h durante una hora ya se acumula agua en calles bajas.`],
+    [/indice uv|radiacion uv|\buv\b|bloqueador|protector solar/, `<strong>El índice UV mide la radiación solar que quema la piel.</strong><br>• 0–2 bajo, 3–5 moderado, 6–7 alto, 8–10 muy alto, 11 o más extremo.<br>• En Ecuador, por la latitud, supera 11 a menudo al mediodía: usa FPS 50+, sombrero y evita el sol de 10:00 a 15:00.`],
+    [/sensacion termica|punto de rocio|ráfaga|rafaga|racha de viento|humedad relativa/, `<strong>Sensación térmica: lo que siente tu cuerpo según temperatura, humedad y viento.</strong><br>• Punto de rocío: temperatura a la que el aire se satura; sobre 20 °C se siente bochorno.<br>• Ráfagas: picos breves de viento, más fuertes que el viento medio. Sobre 50 km/h pueden mover objetos sueltos.`],
+    [/banano|cacao|arroz|camaron|camaronera|cultivo|agricultura|cosecha/, `<strong>La lluvia intensa afecta a los cultivos de la Costa de formas distintas.</strong><br>• Banano: anegamiento y Sigatoka negra con humedad alta; mantén drenajes limpios.<br>• Cacao: monilia y escoba de bruja crecen con humedad; poda para ventilar.<br>• Arroz: el exceso de agua afecta siembra y cosecha.<br>• Camarón: la lluvia baja la salinidad y el oxígeno; vigila los parámetros del agua.`],
+    [/\bcosta\b|\bsierra\b|\bamazonia\b|\boriente\b|\bgalapagos\b|que region|regiones del ecuador/, `<strong>Ecuador tiene cuatro regiones con clima muy distinto.</strong><br>• Costa: cálida y húmeda; lluvias fuertes de diciembre a mayo.<br>• Sierra: fresca, con cambios bruscos de temperatura y lluvias vespertinas.<br>• Amazonía: lluvia casi todo el año; los ríos crecen rápido.<br>• Galápagos: clima templado y mar frío o cálido según la corriente de Humboldt o de El Niño.`],
+    [/dengue|zancudo|mosquito|repelente|chikungunya/, `<strong>En época lluviosa, elimina el agua estancada para prevenir el dengue.</strong><br>• Vacía y tapa baldes, llantas, floreros y bebederos cada semana.<br>• Usa repelente y ropa clara de manga larga, sobre todo al amanecer y al atardecer.<br>• Si tienes fiebre alta, dolor detrás de los ojos y de articulaciones, acude a un centro de salud y no tomes aspirina.`],
+    [/hidrata|calor extremo|golpe de calor|deshidrata/, `<strong>Con calor, toma agua aunque no tengas sed.</strong><br>• Evita el sol del mediodía, usa ropa clara y ventilada.<br>• Si hay mareo, piel seca y confusión, busca sombra, hidrátate y pide ayuda médica.`],
+    [/paramo|\bfrio\b|\babrigo\b|hipotermia|soroche/, `<strong>En páramo, vístete en capas y lleva cortavientos impermeable.</strong><br>• A más de 3.500 m la temperatura baja de golpe y el viento aumenta la sensación de frío.<br>• Sube despacio, hidrátate y desciende si hay dolor de cabeza fuerte, náuseas o confusión.`],
+    [/consejo.*estudi|como estudiar|tecnica.*estudio/, `<strong>Estudia en bloques de 25–45 minutos con pausas de 5–10.</strong><br>• Resume con tus palabras, practica con preguntas y repasa a los 1, 3 y 7 días.<br>• Duerme bien: consolida la memoria.`],
+    [/que llevo.*viaj|maleta|consejo.*viaj|viajar al exterior/, `<strong>Antes de viajar, revisa el clima del destino y lleva capas de ropa.</strong><br>• Documentos y copias digitales, medicinas personales, cargador y seguro de viaje.<br>• Consulta alertas oficiales del país de destino.`],
+  ];
+  function arith(q) {
+    const s = q.replace(/[¿?¡!]/g, '').replace(/cuanto (es|son)|calcula|resultado de/gi, '').replace(/[x×]/g, '*').replace(/÷/g, '/').replace(/,/g, '.').replace(/\^/g, '**').trim();
+    if (!/\d/.test(s) || !/^[\d\s+\-*/().%*]+$/.test(s) || !/[+\-*/%]/.test(s)) return null;
+    try { const v = Function('"use strict";return (' + s + ')')(); if (typeof v === 'number' && isFinite(v)) return Math.round(v * 1e6) / 1e6; } catch (x) {}
+    return null;
+  }
+  async function followUp(q, raw) {
+    const m = mem.last;
+    if (!m) return null;
+    if (/^(y )?(pasado manana)\b/.test(q)) return tomorrow(m, 2);
+    if (/^(y )?(manana|para manana|que tal manana)\b|\by manana\b/.test(q)) return tomorrow(m, 1);
+    if (/calles? cercanas?|vias? cercanas?|que calles|que vias/.test(q)) {
+      const c = norm(m.city || mem.city || '');
+      const l = index().filter(s => s.kind === 'street' && (!c || norm(s.city) === c)).map(s => ({ s, d: Math.hypot((s.la - m.la) * 111, (s.lo - m.lo) * 111) })).sort((a, b) => a.d - b.d).slice(0, 4);
+      if (!l.length) return `No tengo calles registradas cerca de ${esc(m.name)}.`;
+      return `<strong>Cerca de ${esc(m.name)} vigilo estas vías:</strong><br>` + l.map(x => `• ${esc(x.s.name)} (a ${x.d.toFixed(1)} km) — alterna: ${esc(x.s.alt)}`).join('<br>');
+    }
+    if (/como llego|como llegar|ruta|como voy|direccion/.test(q)) {
+      return `<strong>Te llevo a ${esc(m.name)}: abre la ruta desde tu ubicación.</strong><br><a href="https://www.google.com/maps/dir/?api=1&destination=${m.la},${m.lo}" target="_blank" rel="noopener">🧭 Abrir ruta en Google Maps</a>${m.alt ? `<br>• Si hay agua en la calzada, usa: ${esc(m.alt)}` : ''}${mapBtn(m)}`;
+    }
+    if (/que llevo|que me pongo|que ropa|que necesito|llevo paraguas/.test(q)) {
+      const w = await window.nsWx(m.la, m.lo), L = lvl(w);
+      return `<strong>${L >= 1 ? 'Sí, lleva impermeable o paraguas' : w.t >= 29 ? 'Lleva ropa ligera, agua y protector solar' : 'Con ropa cómoda y una capa ligera estarás bien'} para ${esc(m.name)}.</strong><br>${wxLine(w)}`;
+    }
+    if (/que colegios|colegios (hay|de|en)|y en esa ciudad.*colegio/.test(q)) {
+      const c = norm(mem.city || '');
+      const l = index().filter(s => s.kind === 'school' && norm(s.city) === c).slice(0, 8);
+      if (!l.length) return `No tengo colegios registrados para ${esc(mem.city || 'esa ciudad')}.`;
+      return `<strong>En ${esc(mem.city)} monitoreo ${l.length} planteles:</strong><br>` + l.map(s => `• ${esc(s.name)} — ${esc(s.ref)}`).join('<br>');
+    }
+    if (/^(y )?(ahora|y ahora|como esta|y como esta)\??$|^y ahora$/.test(q)) return answerEntity(m);
+    return null;
+  }
+  async function answer(question) {
+    const q = norm(question);
+    if (!q) return null;
+    if (/^(hola|buenas|buen dia|buenos dias|buenas tardes|buenas noches|hey|saludos)\b/.test(q) && q.split(' ').length <= 4) return `<strong>¡Hola! Soy Nimbo IA.</strong> Te ayudo con el clima en vivo, colegios, calles, ríos, playas, turismo y dudas generales. ¿Qué necesitas?`;
+    if (/^(gracias|muchas gracias|ok gracias|listo gracias)\b/.test(q)) return `¡Con gusto! Si quieres, dime otra consulta.`;
+    if (/quien eres|que eres|que puedes hacer|como funcionas/.test(q)) return `<strong>Soy Nimbo IA, el asistente de NimboSignal.</strong> Consulto el clima en vivo y lo conecto con colegios, calles, ríos, playas y turismo de Ecuador. También explico conceptos de meteorología, seguridad y salud climática.`;
+    if (/que (hora|dia|fecha) es|fecha de hoy|que dia es hoy/.test(q)) { const d = new Date(); return `<strong>Hoy es ${esc(d.toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</strong> y son las ${esc(d.toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit', hour12: true }))}.`; }
+    const r = arith(question.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ por /g, ' * ').replace(/ mas /g, ' + ').replace(/ menos /g, ' - ').replace(/ entre /g, ' / '));
+    if (r !== null) return `<strong>El resultado es ${r.toLocaleString('es-EC')}.</strong>`;
+    if (/compara|\bvs\b|versus|\bmejor\b.*\b(o|vs)\b|que esta mejor/.test(q)) { const c = await compare(question, q); if (c) return c; }
+    const fu = await followUp(q, question);
+    if (fu) return fu;
+    const st = findStrong(q, ['school', 'street', 'water', 'food', 'tour']);
+    if (st) return answerEntity(st);
+    for (const [re, html] of KB) if (re.test(q)) return html;
+    const kinds = /\b(colegio|colegios|unidad educativa|escuela|clases)\b/.test(q) ? ['school'] : /\b(calle|calles|avenida|av|via|vias|transitable|inundada)\b/.test(q) ? ['street'] : /\b(rio|rios|playa|playas|balneario|cascada|nadar|banarme)\b/.test(q) ? ['water'] : /\b(comer|restaurante|marisqueria|cevicheria|mercado|gastronomia)\b/.test(q) ? ['food'] : /\b(turismo|visitar|conocer|mirador|parque|volcan|laguna)\b/.test(q) ? ['tour'] : null;
+    let e = find(q, kinds || ['city', 'water', 'tour', 'school']) || find(q, ['city', 'water', 'tour', 'school']) || findStrong(q, ['street', 'food']);
+    if (e) return answerEntity(e);
+    if (kinds && kinds[0] === 'school' && mem.city) { const l = index().filter(s => s.kind === 'school' && norm(s.city) === norm(mem.city)).slice(0, 8); if (l.length) return `<strong>En ${esc(mem.city)} monitoreo ${l.length} planteles:</strong><br>` + l.map(s => `• ${esc(s.name)}`).join('<br>'); }
+    const weatherish = /clima|lluv|llov|temperatura|calor|frio|viento|tiempo|pronostico|garu|nublad|soleado|tormenta|inunda|semana/.test(q);
+    if (weatherish) {
+      const c = await place(question.replace(/[¿?¡!]/g, ' ').replace(/\b(como esta|clima en|el clima en|llueve en|va a llover en|temperatura en|tiempo en|pronostico (de|en)|hoy|ahora|en|el|la)\b/gi, ' ').replace(/\s+/g, ' ').trim());
+      if (c) return answerEntity(c);
+    }
+    return null;
+  }
+  const genericReply = `<strong>No tengo un dato verificado sobre eso dentro de Nimbo IA.</strong><br>Puedo ayudarte con clima en vivo de cualquier ciudad, colegios, calles, ríos, playas, turismo, emergencias, seguridad vial y conceptos de meteorología. Prueba, por ejemplo: <em>«¿Qué está mejor hoy, Jambelí o Bajo Alto?»</em>.`;
+  const prev = window.processNimboAIQuery;
+  window.nsV36Answer = answer;
+  window.processNimboAIQuery = async function (question) {
+    appendMessage('user', question);
+    if (typeof consumeOneToken === 'function' && !consumeOneToken()) {
+      appendMessage('ai', '<strong>Límite diario alcanzado (Plan Gratuito):</strong><br>Has usado tus consultas diarias de Nimbo AI. Activa el <strong>Plan Pro Premium</strong> en la sección <em>Planes y App</em> para consultar sin límite.');
+      return;
+    }
+    let html = null;
+    try { html = await answer(question); } catch (e) { html = null; }
+    if (!html) {
+      const q = norm(question);
+      const wantsWeather = /clima|lluv|llov|temperatura|pronostico|tormenta|inunda/.test(q);
+      if (wantsWeather && typeof prev === 'function') { try { html = await prev(question); } catch (e) {} }
+    }
+    appendMessage('ai', html || genericReply);
+  };
+  function renderAccStatus() {
+    const box = document.getElementById('nsAccStatus');
+    if (!box) return;
+    const u = window.NS && window.NS.user;
+    box.innerHTML = u
+      ? `<span class="badge badge-teal">Sesión iniciada</span><p style="margin:.5rem 0 0;font-size:.85rem;"><strong>${esc(u.displayName || (u.email || '').split('@')[0] || 'Usuario')}</strong><br><span style="color:var(--text-muted)">${esc(u.email || '')}</span></p><p style="margin:.4rem 0 0;font-size:.78rem;color:var(--text-muted)">Tu plan y tus lugares se sincronizan con tu cuenta Firebase.</p>`
+      : `<span class="badge badge-amber">Modo local</span><p style="margin:.5rem 0 0;font-size:.82rem;color:var(--text-muted)">Sin sesión: tus preferencias se guardan solo en este dispositivo. Inicia sesión para sincronizar tu plan y tus lugares.</p>`;
+    const b = document.getElementById('nsAccBtn');
+    if (b) b.textContent = u ? 'Gestionar cuenta' : 'Iniciar sesión';
+  }
+  window.nsRenderAccStatus = renderAccStatus;
+  function hookUser() {
+    if (!window.NS || window.NS._v36User) return !!(window.NS && window.NS._v36User);
+    const ru = window.NS.renderUser;
+    window.NS.renderUser = function () { const r = ru && ru.apply(this, arguments); renderAccStatus(); return r; };
+    window.NS._v36User = true;
+    renderAccStatus();
+    return true;
+  }
+  if (!hookUser()) { let n = 0; const t = setInterval(() => { if (hookUser() || ++n > 40) clearInterval(t); }, 250); }
+  document.addEventListener('DOMContentLoaded', renderAccStatus);
+})();
+</script>
+<script id="ns-v40-js">
+/* ===== NimboSignal v40 · clima rápido + caché, mapa robusto, modales y Nimbo IA híbrido ===== */
+(function(){
+'use strict';
+var W=window,D=document;
+function $(s){return D.querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function norm(s){try{return W.nsNorm(String(s==null?'':s))}catch(e){return String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function fmt12(hhmm){var p=String(hhmm).split(':'),h=+p[0]||0,m=(p[1]||'00').slice(0,2),ap=h>=12?'PM':'AM';h=h%12;if(h===0)h=12;return h+':'+m+' '+ap}
+function clock(ts){return new Date(ts).toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function withTimeout(p,ms,fallback){return Promise.race([Promise.resolve(p),new Promise(function(r){setTimeout(function(){r(fallback)},ms)})])}
+
+/* ───────────────────────── 1. CLIMA: petición única + caché ───────────────────────── */
+var TTL=45e3,CPFX='ns_wx_v40_',mem=new Map(),inflight=new Map(),LIVE={};
+function keyOf(la,lo){return (+la).toFixed(2)+'_'+(+lo).toFixed(2)}
+function wxUrl(la,lo){
+  return 'https://api.open-meteo.com/v1/forecast?latitude='+la+'&longitude='+lo+
+  '&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,rain,showers,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m,is_day'+
+  '&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,rain,showers,weather_code,wind_speed_10m'+
+  '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset'+
+  '&forecast_days=7&timezone=auto';
+}
+function sumArr(a,from,to){var s=0;for(var i=Math.max(0,from);i<Math.min(a.length,to);i++)s+=Number(a[i]||0);return s}
+function derive(d){
+  var H=d.hourly||{},c=d.current||{},ct=String(c.time||'').slice(0,13)+':00';
+  var idx=Array.isArray(H.time)?H.time.indexOf(ct):0;if(idx<0)idx=0;
+  var P=H.precipitation_probability||[],M=H.precipitation||[];
+  function mx(n){var a=P.slice(idx,idx+n).filter(function(x){return x!=null}).map(Number);return a.length?Math.max.apply(null,a):null}
+  var p6=mx(6),p8=mx(8);
+  d._idx=idx;d.rain6=p6==null?0:p6;d.rain8=p8==null?0:p8;d.rain8Known=p8!=null;
+  d.mm6=+sumArr(M,idx,idx+6).toFixed(1);d.mm3=+sumArr(M,idx+1,idx+4).toFixed(1);d.recent3=+sumArr(M,idx-2,idx+1).toFixed(1);
+  try{if(typeof W.classifyPreciseWeather==='function')d.precise=W.classifyPreciseWeather(c,d.rain6,d.mm3)}catch(e){}
+  return d;
+}
+function validWx(d){
+  if(!d||!d.current||!d.hourly||!Array.isArray(d.hourly.time)||!d.hourly.precipitation||!d.hourly.precipitation_probability)throw new Error('Datos incompletos');
+  ['temperature_2m','relative_humidity_2m','apparent_temperature','weather_code','wind_speed_10m'].forEach(function(k){if(d.current[k]==null||!isFinite(Number(d.current[k])))throw new Error('Lectura incompleta')});
+  if(d.current.precipitation==null)d.current.precipitation=0;
+}
+function fetchWx(la,lo){
+  var ctl=('AbortController' in W)?new AbortController():null,t=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},9000);
+  return fetch(wxUrl(la,lo),ctl?{cache:'no-store',signal:ctl.signal}:{cache:'no-store'}).then(function(r){
+    if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+  }).then(function(d){validWx(d);return derive(d)}).finally(function(){clearTimeout(t)});
+}
+function readCache(k){
+  var r=mem.get(k);if(r)return r;
+  try{var s=lsGet(CPFX+k);if(!s)return null;var o=JSON.parse(s);if(o&&o.d&&o.d.current&&o.d.hourly){mem.set(k,o);return o}}catch(e){}
+  return null;
+}
+function persist(k,rec){
+  var s;try{s=JSON.stringify(rec)}catch(e){return}
+  if(lsSet(CPFX+k,s))return;
+  try{Object.keys(localStorage).filter(function(x){return x.indexOf(CPFX)===0&&x!==CPFX+k}).forEach(function(x){localStorage.removeItem(x)})}catch(e){}
+  lsSet(CPFX+k,s);
+}
+function setLive(k,rec,la,lo){LIVE[k]={ts:rec.ts,d:rec.d,la:+la,lo:+lo};W.NS_LIVE=W.NS_LIVE||{};W.NS_LIVE.byKey=LIVE}
+W.nsWxInvalidate=function(la,lo){var k=keyOf(la,lo);var r=mem.get(k);if(r)r.ts=0;inflight.delete(k)};
+W.nsOMCached=function(la,lo){var r=readCache(keyOf(la,lo));return r?{d:r.d,ts:r.ts}:null};
+W.nsOM=function(la,lo){
+  var k=keyOf(la,lo),now=Date.now(),m=mem.get(k);
+  if(m&&now-m.ts<TTL)return Promise.resolve(m.d);
+  if(inflight.has(k))return inflight.get(k);
+  var p=fetchWx(la,lo).then(function(d){var rec={ts:Date.now(),d:d};mem.set(k,rec);persist(k,rec);setLive(k,rec,la,lo);return d})
+  .catch(function(e){var st=readCache(k);if(st&&Date.now()-st.ts<6*36e5){st.d._stale=true;st.d._staleTs=st.ts;return st.d}throw e})
+  .finally(function(){inflight.delete(k)});
+  inflight.set(k,p);return p;
+};
+W.nsWx=function(la,lo){
+  return W.nsOM(la,lo).then(function(d){
+    var c=d.current||{},mmNow=Math.max(+c.precipitation||0,+c.rain||0,+c.showers||0);
+    var info;try{info=d.precise||(typeof W.classifyPreciseWeather==='function'?W.classifyPreciseWeather(c,d.rain6,d.mm3):null)}catch(e){}
+    if(!info)try{info=W.interpretWeatherCode(c.weather_code,mmNow,d.rain6)}catch(e){info={label:'Condición actual'}}
+    return {t:Math.round(+c.temperature_2m||0),ap:Math.round(+(c.apparent_temperature!=null?c.apparent_temperature:c.temperature_2m)||0),hum:Math.round(+c.relative_humidity_2m||0),
+      mm:+mmNow.toFixed(1),mm6:d.mm6||0,wind:Math.round(+c.wind_speed_10m||0),gusts:Math.round(+(c.wind_gusts_10m!=null?c.wind_gusts_10m:c.wind_speed_10m)||0),
+      clouds:Math.round(+c.cloud_cover||0),pp:d.rain6||0,info:info};
+  });
+};
+
+/* Ciudad activa + barra "última actualización" + refresco cada 2 min */
+var ACTIVE={name:'Pasaje',lat:-3.3256,lon:-79.8069};W.NS_ACTIVE=ACTIVE;
+function setActive(name,la,lo){if(isFinite(+la)&&isFinite(+lo)){ACTIVE.name=String(name||ACTIVE.name).split(',')[0].trim();ACTIVE.lat=+la;ACTIVE.lon=+lo}}
+var lastStampTs=0;
+function ensureBar(){
+  if($('#nsWxBar'))return $('#nsWxBar');
+  var ref=$('#nsUpd')||$('#verdictBox');if(!ref||!ref.parentNode)return null;
+  var bar=D.createElement('div');bar.id='nsWxBar';
+  bar.innerHTML='<span id="nsWxStamp">Actualizado: --</span><button type="button" id="nsWxRefreshBtn" aria-label="Actualizar clima ahora"><i aria-hidden="true">↻</i><span>Actualizar ahora</span></button>';
+  if(ref.id==='nsUpd')ref.parentNode.insertBefore(bar,ref.nextSibling);else ref.parentNode.insertBefore(bar,ref);
+  $('#nsWxRefreshBtn').addEventListener('click',function(){W.nsRefreshNow()});
+  return bar;
+}
+function stamp(stale,ts){
+  ensureBar();var el=$('#nsWxStamp');if(!el)return;
+  lastStampTs=ts||Date.now();W.NS_LAST_UPDATE=lastStampTs;
+  el.textContent=stale?('Sin conexión · datos de las '+clock(lastStampTs)):('Actualizado a las '+clock(lastStampTs));
+}
+var origLCW=null;
+function bgLoad(){
+  if(!origLCW)return Promise.resolve();
+  W.nsWxInvalidate(ACTIVE.lat,ACTIVE.lon);
+  var cityLabel=ACTIVE.name+', Ecuador';
+  var nm=(W.NS&&W.NS.city&&W.NS.city[0]===ACTIVE.name)?cityLabel:cityLabel;
+  return Promise.resolve(origLCW(nm,ACTIVE.lat,ACTIVE.lon,null,true)).catch(function(){}).then(function(){
+    var rec=readCache(keyOf(ACTIVE.lat,ACTIVE.lon));
+    stamp(!!(rec&&rec.d&&rec.d._stale),rec&&rec.d&&rec.d._stale?rec.d._staleTs:Date.now());
+    try{W.NS&&W.NS.refresh&&W.NS.refresh()}catch(e){}
+    nimboCtx();
+  });
+}
+W.nsRefreshNow=function(){
+  var b=$('#nsWxRefreshBtn');if(b&&b.disabled)return Promise.resolve();
+  if(b){b.disabled=true;b.classList.add('spin');var s=b.querySelector('span');if(s)s.textContent='Actualizando…'}
+  return bgLoad().then(function(){}).finally(function(){
+    if(b){b.disabled=false;b.classList.remove('spin');var s=b.querySelector('span');if(s)s.textContent='Actualizar ahora'}
+  });
+};
+function wrapLCW(){
+  if(typeof W.loadCityWeather!=='function'||W.loadCityWeather.__v40)return;
+  origLCW=W.loadCityWeather;
+  var w=function(name,lat,lon,btn,silent){
+    setActive(name,lat,lon);
+    if(!silent){
+      var rec=readCache(keyOf(lat,lon));
+      if(rec&&Date.now()-rec.ts<30*60e3&&typeof W.nsRenderVerdict==='function'&&typeof W.nsSnapshot==='function'){
+        try{
+          W.nsRenderVerdict(name,W.nsSnapshot(rec.d));
+          if(W.NS&&W.NS.setCity){try{W.NS.setCity(name,lat,lon,true)}catch(e){}}
+          silent=true;
+        }catch(e){}
+      }
+    }
+    var r;try{r=origLCW.call(this,name,lat,lon,btn,silent)}catch(e){r=Promise.reject(e)}
+    Promise.resolve(r).catch(function(){}).then(function(){
+      var rec2=readCache(keyOf(lat,lon));stamp(!!(rec2&&rec2.d&&rec2.d._stale),rec2&&rec2.d&&rec2.d._stale?rec2.d._staleTs:Date.now());nimboCtx();
+    });
+    return r;
+  };
+  w.__v40=true;W.loadCityWeather=w;
+}
+setInterval(function(){if(!D.hidden)bgLoad()},120000);
+D.addEventListener('visibilitychange',function(){if(!D.hidden&&lastStampTs&&Date.now()-lastStampTs>120000)bgLoad()});
+
+/* ───────────────────────── 2. MAPA: teselas, tamaño, modales ───────────────────────── */
+W.nsMakeTiles=function(map){
+  var osm=function(){return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'})};
+  var carto=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap · © CARTO'});
+  var ok=0,bad=0,fell=false;
+  carto.on('tileload',function(){ok++});
+  carto.on('tileerror',function(){
+    bad++;
+    if(!fell&&ok===0&&bad>=2){fell=true;try{map.removeLayer(carto)}catch(e){}osm().addTo(map)}
+  });
+  carto.addTo(map);
+  setTimeout(function(){if(!fell&&ok===0){fell=true;try{map.removeLayer(carto)}catch(e){}osm().addTo(map)}},6000);
+  return carto;
+};
+function fixMap(){try{if(W.NS&&W.NS.m){W.NS.m.invalidateSize(true)}}catch(e){}}
+function initMapWatch(){
+  var el=$('#nsMap');if(!el)return;
+  if('ResizeObserver' in W){try{var raf=0;new ResizeObserver(function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(fixMap)}).observe(el)}catch(e){}}
+  var sec=$('#sec-mapa');
+  if(sec&&'MutationObserver' in W){new MutationObserver(function(){
+    if(sec.classList.contains('active')){try{W.NS&&W.NS.map&&W.NS.map()}catch(e){}[0,60,250,600,1200].forEach(function(t){setTimeout(fixMap,t)})}
+  }).observe(sec,{attributes:true,attributeFilter:['class']})}
+  W.addEventListener('resize',fixMap);W.addEventListener('orientationchange',function(){setTimeout(fixMap,300)});
+}
+D.addEventListener('click',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('ns-modal')&&t.classList.contains('on'))t.classList.remove('on')});
+D.addEventListener('keydown',function(e){if(e.key==='Escape')D.querySelectorAll('.ns-modal.on').forEach(function(m){m.classList.remove('on')})});
+
+/* ───────────────────────── 3. NIMBO IA ───────────────────────── */
+var NIM={q:[],busy:false,hist:[],KEY:'nimbo_hist_v40'};
+var origAppend=null,cap=null,LEG=null;
+var WMO=function(c){c=+c||0;if(c===0)return['☀️','despejado'];if(c<=2)return['🌤️','parcialmente nublado'];if(c===3)return['☁️','nublado'];if(c<=48)return['🌫️','neblina'];if(c<=57)return['🌦️','llovizna'];if(c<=67)return['🌧️','lluvia'];if(c<=77)return['🌨️','nieve/granizo'];if(c<=82)return['🌧️','chubascos'];return['⛈️','tormenta']};
+var DAYN=['dom','lun','mar','mié','jue','vie','sáb'];
+var ZONES={pasaje:{la:-3.3256,lo:-79.8069,z:13,n:'Pasaje'},machala:{la:-3.2581,lo:-79.9554,z:13,n:'Machala'},eloro:{la:-3.29,lo:-79.88,z:10,n:'El Oro'}};
+
+function getWx(la,lo,ms){
+  var k=keyOf(la,lo),rec=readCache(k),now=Date.now();
+  if(rec&&now-rec.ts<5*60e3){if(now-rec.ts>TTL)W.nsOM(la,lo).catch(function(){});return Promise.resolve(rec.d)}
+  return withTimeout(W.nsOM(la,lo).catch(function(){return null}),ms||6000,null).then(function(d){return d||(rec&&rec.d)||null});
+}
+function summarize(d){
+  var c=d.current,H=d.hourly,i=d._idx||0,hours=[];
+  for(var k=0;k<24&&i+k<H.time.length;k++)hours.push({t:String(H.time[i+k]).slice(11,16),pp:+(H.precipitation_probability[i+k]||0),mm:+(H.precipitation[i+k]||0),temp:H.temperature_2m?Math.round(H.temperature_2m[i+k]):null});
+  var wc=WMO(c.weather_code);
+  return {t:Math.round(c.temperature_2m),ap:Math.round(c.apparent_temperature!=null?c.apparent_temperature:c.temperature_2m),hum:Math.round(c.relative_humidity_2m),wind:Math.round(c.wind_speed_10m),
+    gust:Math.round(c.wind_gusts_10m!=null?c.wind_gusts_10m:c.wind_speed_10m),mm:Math.max(+c.precipitation||0,+c.rain||0,+c.showers||0),p6:d.rain6||0,p8:d.rain8||0,mm6:d.mm6||0,
+    hours:hours,ico:wc[0],cond:wc[1],daily:d.daily,stale:!!d._stale,staleTs:d._staleTs,time:String(c.time||'')};
+}
+function level(s){return (s.mm>=5||s.p6>=85)?2:(s.mm>=1||s.p6>=60)?1:0}
+var LVN=['sin riesgo de inundación por ahora','posible acumulación de agua en calles bajas','riesgo alto de anegamiento: evita zonas bajas, quebradas y cauces'];
+function dryWin(s){
+  var runs=[],cur=[];
+  s.hours.forEach(function(h,idx){var dry=h.pp<35&&h.mm<0.2;if(dry)cur.push(idx);else if(cur.length){runs.push(cur);cur=[]}});
+  if(cur.length)runs.push(cur);
+  runs.sort(function(a,b){return b.length-a.length||a[0]-b[0]});
+  var best=runs[0]||null,wet=s.hours.filter(function(h){return !(h.pp<35&&h.mm<0.2)})[0];
+  if(!best)return {has:false,txt:'En las próximas 24 h no se ve una ventana seca clara.'};
+  var a=s.hours[best[0]],lastH=s.hours[best[best.length-1]],end=(+lastH.t.slice(0,2)+1)%24;
+  var endTxt=fmt12((end<10?'0':'')+end+':00');
+  return {has:true,from:fmt12(a.t),to:endTxt,len:best.length,now:best[0]===0,nextRain:wet?fmt12(wet.t):null,
+    txt:(best[0]===0?'Ahora mismo y hasta las ':'De '+fmt12(a.t)+' a ')+endTxt+' (≈'+best.length+' h seguidas)'};
+}
+function cityFor(q){
+  var best=null;(W.NS_CIT||[]).forEach(function(r){var n=norm(r[0]);if(n&&(' '+q+' ').indexOf(' '+n+' ')>-1&&(!best||n.length>norm(best[0]).length))best=r});
+  return best?{name:best[0],lat:+best[1],lon:+best[2]}:null;
+}
+function curCity(){var c=W.NS&&W.NS.city;return {name:ACTIVE.name||(c&&c[0])||'Pasaje',lat:ACTIVE.lat,lon:ACTIVE.lon}}
+function offline(city){return {html:'<strong>No pude leer el clima en vivo de '+esc(city.name)+' ahora mismo.</strong><br>Revisa tu conexión; mientras tanto puedo darte consejos generales: lleva impermeable en temporada lluviosa (dic–may), evita cruzar agua en movimiento y no estaciones en calles bajas. Vuelve a preguntarme en unos segundos.',acts:[['🔄 Actualizar clima','refresh']]}}
+function staleNote(s){return s.stale?'<br><small>⚠️ Sin conexión: uso datos guardados de las '+clock(s.staleTs||Date.now())+'.</small>':''}
+function head(city,s){return '<strong>'+s.ico+' '+esc(city.name)+': '+s.cond+', '+s.t+'°C</strong> (sensación '+s.ap+'°C) · humedad '+s.hum+'% · viento '+s.wind+' km/h'}
+function acts3(city,extra){var a=[['🗺️ Abrir mapa','map:'+(city.name.toLowerCase()==='machala'?'machala':'pasaje')],['🌧️ Radar de lluvia','radar'],['📲 Tarjeta WhatsApp','card']];return (extra||[]).concat(a)}
+
+function rainAns(city,d){
+  var s=summarize(d),lv=level(s),dw=dryWin(s),dl=s.daily||{},sum=dl.precipitation_sum?+dl.precipitation_sum[0]||0:0,pm=dl.precipitation_probability_max?+dl.precipitation_probability_max[0]||0:0;
+  var peaks=s.hours.filter(function(h){return h.pp>=50||h.mm>=0.5}).slice(0,4).map(function(h){return fmt12(h.t)+' ('+h.pp+'%)'});
+  var verdict=lv===2?'<strong>Sí: hay lluvia o riesgo alto ahora.</strong>':lv===1?'<strong>Posible: hay probabilidad de lluvia.</strong>':(s.p6>=35?'<strong>Poco probable, pero vigila el cielo.</strong>':'<strong>No se espera lluvia relevante en las próximas horas.</strong>');
+  return {html:head(city,s)+'<br>'+verdict+'<br>• Lluvia ahora: '+s.mm.toFixed(1)+' mm/h · próximas 6 h: hasta <strong>'+s.p6+'%</strong> (≈'+s.mm6+' mm)<br>• Hoy: '+sum.toFixed(1)+' mm acumulados previstos, probabilidad máxima '+pm+'%'+(peaks.length?'<br>• Horas más probables: '+peaks.join(', '):'')+'<br>• Ventana seca: '+dw.txt+'<br>• Riesgo: '+LVN[lv]+staleNote(s),acts:acts3(city)};
+}
+function dryAns(city,d){
+  var s=summarize(d),dw=dryWin(s);
+  var h='<strong>☂️ Ventana seca en '+esc(city.name)+'</strong><br>';
+  if(dw.has){h+='• Mejor tramo sin lluvia: <strong>'+dw.txt+'</strong><br>'+(dw.nextRain&&!dw.now?'• Primera lluvia posible: '+dw.nextRain+'<br>':'')+(dw.nextRain&&dw.now?'• La lluvia podría volver hacia las '+dw.nextRain+'<br>':'')+'• Aprovecha ese tramo para moverte, entrenar o hacer trámites.'}
+  else h+='• '+dw.txt+'<br>• Si debes salir, hazlo con impermeable y evita zonas bajas.';
+  return {html:h+staleNote(s),acts:acts3(city,[['📅 Ver pronóstico','nav:sec-pronostico']])};
+}
+function level2(cityName){
+  var n=norm(cityName);
+  return getWx(ZONES[n]?ZONES[n].la:ACTIVE.lat,ZONES[n]?ZONES[n].lo:ACTIVE.lon,5000).then(function(d){
+    if(!d)return null;var s=summarize(d),lv=level(s);
+    if(W.NS&&W.NS.city&&norm(W.NS.city[0])===n&&W.NS.rain!=null)lv=Math.max(lv,W.NS.sim!==null&&W.NS.sim!==undefined?W.NS.sim:W.NS.rain);
+    return {s:s,lv:lv};
+  });
+}
+var ES=['Inundada / cerrada','Precaución / agua acumulada','Transitable'],MOD=['Virtual','Alerta preventiva','Presencial'],CAU=['Normal','Crecida moderada','Alerta de desbordamiento'],VEB=['Apta','Precaución: nade cerca de la orilla','No ingresar: oleaje peligroso'];
+function eff(v,R){return 2-Math.max(0,R-(+v-1))}
+function zonesAns(){
+  return Promise.all([level2('Pasaje'),level2('Machala')]).then(function(r){
+    var P=r[0],M=r[1];if(!P&&!M)return offline({name:'Pasaje y Machala'});
+    var RP=P?P.lv:0,RM=M?M.lv:0,RO=Math.max(RP,RM),out='<strong>🏫🛣️ Colegios, calles y alertas (El Oro)</strong><br>';
+    out+='• <strong>Pasaje:</strong> '+(P?P.s.cond+', '+P.s.t+'°C, '+P.s.mm.toFixed(1)+' mm/h, prob. '+P.s.p6+'% → '+LVN[RP]:'sin lectura')+'<br>';
+    out+='• <strong>Machala:</strong> '+(M?M.s.cond+', '+M.s.t+'°C, '+M.s.mm.toFixed(1)+' mm/h, prob. '+M.s.p6+'% → '+LVN[RM]:'sin lectura')+'<br>';
+    var alert=RO===2?'🔴 <strong>Alerta de inundación activa en El Oro</strong>':RO===1?'🟠 <strong>Alerta preventiva</strong>: agua acumulada posible':'🟢 <strong>Sin alerta de inundación</strong>';
+    out+=alert+'<br>';
+    function Rof(c){return c==='Machala'?RM:RP}
+    var vias=(W.NS_VIA||[]).filter(function(v){return v[1]==='Pasaje'||v[1]==='Machala'}).map(function(v){return {n:v[0],c:v[1],e:eff(v[4],Rof(v[1]))}}).filter(function(v){return v.e<2}).sort(function(a,b){return a.e-b.e}).slice(0,4);
+    out+='• <strong>Calles:</strong> '+(vias.length?vias.map(function(v){return esc(v.n)+' ('+v.c+', '+ES[v.e].toLowerCase()+')'}).join('; '):'sin tramos críticos reportados por el modelo')+'<br>';
+    var cols=(W.NS_COL||[]).filter(function(v){return v[1]==='Pasaje'||v[1]==='Machala'}).map(function(v){return {n:v[0],c:v[1],e:eff(v[4],Rof(v[1]))}});
+    var bad=cols.filter(function(c){return c.e<2}).slice(0,4);
+    out+='• <strong>Colegios:</strong> '+(bad.length?bad.map(function(c){return esc(c.n)+' ('+MOD[c.e]+')'}).join('; ')+'. Confirma siempre con el Distrito Educativo.':'jornada normal en los '+cols.length+' planteles monitoreados (modalidad presencial).')+'<br>';
+    out+='• <strong>Riesgo El Niño:</strong> NOAA mantiene el aviso de El Niño fuerte; zonas sensibles en Pasaje: Loma de Franco, La Peaña, El Puente, riberas del Jubones; en Machala: Canal El Macho, 10 de Agosto, Puerto Bolívar (pleamar + lluvia).';
+    return {html:out,acts:[['🗺️ Mapa de Pasaje','map:pasaje:V'],['🗺️ Mapa de Machala','map:machala:V'],['🌧️ Radar de lluvia','radar'],['📲 Tarjeta WhatsApp','card']]};
+  });
+}
+function waterAns(){
+  return level2('Pasaje').then(function(P){
+    if(!P)return offline({name:'Pasaje'});
+    var R=P.lv,rios=(W.NS_RIO||[]).filter(function(r){return /El Oro/.test(r[1])}).slice(0,4),pl=(W.NS_PLY||[]).filter(function(r){return /El Oro/.test(r[1])}).slice(0,3);
+    var out='<strong>🌊 Ríos, balnearios y playas de El Oro</strong><br>• Lluvia actual en Pasaje: '+P.s.mm.toFixed(1)+' mm/h · próximas 6 h: '+P.s.p6+'%<br>';
+    rios.forEach(function(r){var s=Math.min(2,+r[4]+R);out+='• <strong>'+esc(r[0])+':</strong> '+CAU[s]+(s===2?' — no ingresar':s===1?' — solo orilla':' — apto con precaución')+'<br>'});
+    pl.forEach(function(r){var s=Math.min(2,+r[4]+(R===2?1:0));out+='• <strong>'+esc(r[0])+':</strong> '+VEB[s]+'<br>'});
+    out+=R>=1?'⚠️ Si llovió en la cordillera, los ríos pueden crecer rápido aunque aquí no llueva.':'Aun con cielo despejado, revisa el cauce antes de entrar al agua.';
+    return {html:out,acts:[['🗺️ Ver ríos en el mapa','map:pasaje'],['🌧️ Radar de lluvia','radar'],['📲 Tarjeta WhatsApp','card']]};
+  });
+}
+function weekAns(city,d){
+  var dl=d.daily;if(!dl||!dl.time)return rainAns(city,d);
+  var out='<strong>📅 Resumen de 7 días en '+esc(city.name)+'</strong><br>',wet=[],dry=[],max=-1,mi=0;
+  dl.time.forEach(function(t,i){
+    var dt=new Date(t+'T12:00:00'),wc=WMO(dl.weather_code[i]),mm=+dl.precipitation_sum[i]||0,pp=+dl.precipitation_probability_max[i]||0;
+    var lbl=(i===0?'Hoy':DAYN[dt.getDay()]+' '+dt.getDate());
+    out+='• '+wc[0]+' <strong>'+lbl+'</strong>: '+Math.round(dl.temperature_2m_min[i])+'–'+Math.round(dl.temperature_2m_max[i])+'°C · '+mm.toFixed(1)+' mm · '+pp+'%<br>';
+    if(mm>=5||pp>=70)wet.push(lbl);else if(mm<1&&pp<40)dry.push(lbl);
+    if(mm>max){max=mm;mi=i}
+  });
+  var dm=new Date(dl.time[mi]+'T12:00:00');
+  out+=max>=1?'<strong>Día más lluvioso:</strong> '+(mi===0?'hoy':DAYN[dm.getDay()]+' '+dm.getDate())+' (≈'+max.toFixed(1)+' mm). ':'<strong>Semana mayormente seca.</strong> ';
+  out+=wet.length?'Días con lluvia relevante: '+wet.join(', ')+'. ':'';
+  out+=dry.length?'Días más secos: '+dry.slice(0,4).join(', ')+'.':'';
+  return {html:out+staleNote(summarize(d)),acts:acts3(city,[['📅 Pronóstico completo','nav:sec-pronostico']])};
+}
+function mobilityAns(city,d,q){
+  var s=summarize(d),lv=level(s),dw=dryWin(s);
+  var moto=(s.mm>=1||s.p6>=60||s.gust>=45)?'⛔ <strong>Moto:</strong> evítala ahora (calzada resbalosa'+(s.gust>=45?', ráfagas de '+s.gust+' km/h':'')+'). '+(dw.has?'Mejor tramo: '+dw.txt+'.':'Si es indispensable, usa casco con visor, impermeable y reduce la velocidad.'):(s.p6>=35?'🟠 <strong>Moto:</strong> posible con precaución; lleva poncho y vigila el cielo.':'✅ <strong>Moto:</strong> condiciones buenas; mantén distancia en cruces.');
+  var auto=lv===2?'⛔ <strong>Auto:</strong> evita zonas bajas y pasos con agua (30 cm pueden hacer flotar un vehículo). Luces bajas y distancia doble.':lv===1?'🟠 <strong>Auto:</strong> reduce la velocidad, cuidado con el hidroplaneo y charcos en calles bajas.':'✅ <strong>Auto:</strong> tránsito normal.';
+  var walk=(lv>=1||s.mm>=0.3)?'🟠 <strong>Caminata/entrenar:</strong> mejor bajo techo; si sales, usa calzado antideslizante y evita cauces.':(s.ap>=32?'🟠 <strong>Caminata/entrenar:</strong> mucho calor (sensación '+s.ap+'°C): hidrátate y entrena temprano o tarde.':'✅ <strong>Caminata/entrenar:</strong> buen momento'+(dw.has?' (ventana seca: '+dw.txt+')':'')+'.');
+  var ropa=(lv>=1||s.p6>=60)?'🧥 <strong>Ropa:</strong> impermeable o poncho, calzado cerrado y muda seca en la mochila.':s.ap>=30?'👕 <strong>Ropa:</strong> ligera y clara, gorra y protector solar FPS 50+.':s.ap<=18?'🧣 <strong>Ropa:</strong> abrigo ligero.':'👕 <strong>Ropa:</strong> cómoda; lleva paraguas por si cambia el cielo.';
+  var nino='🌊 <strong>El Niño:</strong> el aviso de NOAA sigue activo; en temporada lluviosa (dic–may) mantén tu mochila de emergencia lista y evita riberas tras lluvia en la cordillera.';
+  var order=/moto|bici/.test(q)?[moto,auto,walk]:/auto|carro|manej|conduc/.test(q)?[auto,moto,walk]:[walk,moto,auto];
+  return {html:head(city,s)+'<br>'+order.join('<br>')+'<br>'+ropa+'<br>'+nino+staleNote(s),acts:acts3(city)};
+}
+function placeAns(q){
+  var toks=q.split(' ').filter(function(t){return t.length>2&&!/^(como|esta|estan|colegio|colegios|unidad|educativa|clases|calle|calles|via|vias|hoy|manana|para|puedo|salir|ahora|estado|sobre)$/.test(t)});
+  if(!toks.length)return Promise.resolve(null);
+  var best=null,bs=0,kind='';
+  [['c',W.NS_COL||[]],['v',W.NS_VIA||[]]].forEach(function(g){g[1].forEach(function(r){var n=norm(r[0]),sc=toks.filter(function(t){return n.indexOf(t)>-1}).length/toks.length;if(sc>bs){bs=sc;best=r;kind=g[0]}})});
+  if(!best||bs<0.6)return Promise.resolve(null);
+  var la=+best[2],lo=+best[3];
+  return getWx(la,lo,6000).then(function(d){
+    if(!d)return offline({name:best[0]});
+    var s=summarize(d),lv=level(s),R=(W.NS&&W.NS.city&&norm(W.NS.city[0])===norm(best[1]))?Math.max(lv,W.NS.sim!=null?W.NS.sim:(W.NS.rain||0)):lv,e=eff(best[4],R);
+    var h='<strong>'+(kind==='c'?'🏫 ':'🛣️ ')+esc(best[0])+' ('+esc(best[1])+')</strong><br>• Clima en el punto: '+s.cond+', '+s.t+'°C, '+s.mm.toFixed(1)+' mm/h, prob. '+s.p6+'%<br>';
+    h+=kind==='c'?'• Estado: <strong>'+MOD[e]+'</strong> — '+['calles de acceso inundadas; evite el traslado','calles de acceso con agua acumulada; precaución','acceso transitable'][e]+'. Confirma con el Distrito Educativo.':'• Estado: <strong>'+ES[e]+'</strong> — ruta alterna: '+esc(best[5]||'consulte vías principales');
+    return {html:h+staleNote(s),acts:[['🗺️ Ver en el mapa','map:'+(norm(best[1])==='machala'?'machala':'pasaje')],['📲 Tarjeta WhatsApp','card']]};
+  });
+}
+function helpAns(){
+  var c=curCity();
+  return {html:'<strong>¡Hola! Soy Nimbo IA.</strong> Analizo el clima en vivo de <strong>'+esc(c.name)+'</strong> y de todo Ecuador. Pregúntame por lluvia de hoy, ventana seca, colegios y calles, moto o entrenamiento, ríos y playas, o el resumen de la semana. Toca una de las preguntas rápidas de abajo.',acts:[['🗺️ Mapa','map:pasaje'],['🌧️ Radar de lluvia','radar'],['📲 Tarjeta WhatsApp','card']]};
+}
+function nimInfo(city,d){var s=summarize(d),lv=level(s);return {html:head(city,s)+'<br>• Lluvia: '+s.mm.toFixed(1)+' mm/h, hasta '+s.p6+'% en 6 h → '+LVN[lv]+'<br>• Ventana seca: '+dryWin(s).txt+staleNote(s),acts:acts3(city)}}
+
+function local(q0){
+  var q=norm(q0);if(!q)return Promise.resolve(null);
+  var city=cityFor(q)||curCity();
+  var isGreet=/^(hola|buenas|buen dia|buenos dias|buenas tardes|buenas noches|hey|saludos|ayuda|que puedes hacer|quien eres)\b/.test(q)&&q.split(' ').length<=5;
+  if(isGreet)return Promise.resolve(helpAns());
+  var wantZones=/colegio|clases|escuela|calle|calles|via\b|vias\b|trafico|transit|inundaci|anegad|alerta|riesgo|zona|emergencia|desbord|nino\b/.test(q);
+  var wantWater=/playa|rio\b|rios\b|balneario|nadar|banar|cocha|jubones|casacay|jambeli|dos bocas/.test(q);
+  var wantWeek=/semana|7 dias|siete dias|proximos dias|pronostico|resumen/.test(q);
+  var wantDry=/ventana seca|ventana|hora.*(seca|sin lluvia|despej)|a que hora|cuando (para|deja|escampa|sale)|seca\b/.test(q);
+  var wantMob=/moto|bici|auto\b|carro|manej|conduc|entren|correr|trotar|ejercicio|caminar|salir|ropa|vestir|abrigo|impermeable|poncho|llevar|recomend|consejo/.test(q);
+  var wantRain=/llov|lluvia|paraguas|chubasco|tormenta|clima|tiempo|temperatura|calor|frio|hoy|ahora/.test(q);
+  var namedPlace=(wantZones&&/colegio|unidad|escuela|calle|av\b|avenida|via\b/.test(q))||(!wantWater&&!wantWeek);
+  var go=function(fn){return getWx(city.lat,city.lon,6000).then(function(d){return d?fn(city,d):offline(city)})};
+  var chain=Promise.resolve(null);
+  if(wantWater&&!wantMob)return waterAns();
+  if(wantWeek&&!wantZones)return go(weekAns);
+  if(wantDry)return go(dryAns);
+  if(wantMob)return go(function(c,d){return mobilityAns(c,d,q)});
+  if(wantZones){return (namedPlace?placeAns(q):Promise.resolve(null)).then(function(r){return r||zonesAns()})}
+  if(wantWater)return waterAns();
+  if(cityFor(q)&&!wantRain)return go(nimInfo);
+  if(wantRain)return go(rainAns);
+  return placeAns(q).then(function(r){return r||null});
+}
+
+/* motor previo (turismo, otras ciudades, glosario…) con tiempo límite y captura de mensajes */
+function legacy(q,ms){
+  if(typeof LEG!=='function')return Promise.resolve(null);
+  var c={out:[],dead:false},savedTok=W.consumeOneToken;
+  cap=c;W.consumeOneToken=function(){return true};
+  var p;try{p=Promise.resolve(LEG(q))}catch(e){p=Promise.resolve()}
+  return Promise.race([p.catch(function(){}),sleep(ms)]).then(function(){
+    var ai=c.out.filter(function(m){return m[0]!=='user'}).map(function(m){return m[1]});
+    if(!ai.length){c.dead=true;setTimeout(function(){if(cap===c)cap=null},15000)}else{cap=null}
+    W.consumeOneToken=savedTok;
+    return ai.length?{html:ai.join('<br>'),acts:[]}:null;
+  });
+}
+function fallback(q){
+  var c=curCity();
+  return getWx(c.lat,c.lon,3500).then(function(d){
+    var h='<strong>No tengo un dato verificado sobre eso.</strong> Puedo ayudarte con clima en vivo, lluvia, ventana seca, colegios y calles, ríos y playas, y consejos de movilidad.';
+    if(d){var s=summarize(d);h+='<br><br>Mientras tanto, en <strong>'+esc(c.name)+'</strong>: '+s.cond+', '+s.t+'°C, '+s.mm.toFixed(1)+' mm/h, prob. '+s.p6+'% en 6 h.'}
+    return {html:h,acts:[['❓ Ver qué puedo hacer','help']]};
+  }).catch(function(){return {html:'<strong>Estoy aquí.</strong> Prueba con: «¿Va a llover hoy?» o «¿Cómo están colegios y calles?».',acts:[]}});
+}
+function respond(q){
+  return withTimeout(local(q).catch(function(){return null}),9000,null).then(function(r){
+    if(r)return r;
+    return legacy(q,7000).then(function(l){return l||fallback(q)});
+  }).catch(function(){return fallback(q)});
+}
+
+/* UI del chat */
+function box(){return $('#chatBox')}
+function addMsg(sender,html,acts){
+  var b=box();if(!b)return;
+  var fn=origAppend||W.appendMessage,full=html;
+  if(acts&&acts.length)full+='<div class="nimbo-acts">'+acts.map(function(a,i){var p=String(a[1]).split(':');return '<button type="button" class="'+(a[1]==='card'?'alt':'')+'" data-nimbo-act="'+esc(p[0])+'" data-p="'+esc(p.slice(1).join(':'))+'">'+esc(a[0])+'</button>'}).join('')+'</div>';
+  if(typeof fn==='function'&&fn!==W.__nimboRouter){try{fn.call(W,sender,full);}catch(e){raw(sender,full)}}else raw(sender,full);
+  NIM.hist.push({s:sender,h:full});if(NIM.hist.length>40)NIM.hist.shift();
+  try{sessionStorage.setItem(NIM.KEY,JSON.stringify(NIM.hist))}catch(e){}
+  b.scrollTop=b.scrollHeight;
+}
+function raw(sender,html){var b=box();if(!b)return;var d=D.createElement('div');d.className='msg '+(sender==='user'?'msg-user':'msg-ai');d.innerHTML=html;b.appendChild(d);b.scrollTop=b.scrollHeight}
+function typing(on){
+  var b=box();if(!b)return;var t=$('#nimboTyping');
+  if(!on){if(t)t.remove();return}
+  if(t)return;t=D.createElement('div');t.id='nimboTyping';t.className='msg msg-ai nimbo-typing';t.setAttribute('role','status');
+  t.innerHTML='<span>Nimbo IA está analizando…</span><i></i><i></i><i></i>';b.appendChild(t);b.scrollTop=b.scrollHeight;
+}
+function drain(){
+  if(NIM.busy||!NIM.q.length)return;
+  NIM.busy=true;var q=NIM.q.shift(),guard=setTimeout(function(){NIM.busy=false;typing(false)},20000);
+  addMsg('user',esc(q));
+  var blocked=false;try{blocked=(typeof W.consumeOneToken==='function'&&!W.consumeOneToken())}catch(e){}
+  if(blocked){
+    typing(false);addMsg('ai','<strong>Límite diario alcanzado (Plan Gratuito).</strong><br>Activa el <strong>Plan Pro Premium</strong> en <em>Planes</em> para consultar sin límite.',[['⭐ Ver planes','nav:sec-planes']]);
+    clearTimeout(guard);NIM.busy=false;return drain();
+  }
+  typing(true);
+  respond(q).then(function(r){return r||fallback(q)}).catch(function(){return fallback(q)}).then(function(r){
+    typing(false);addMsg('ai',r.html,r.acts);
+  }).catch(function(){typing(false)}).then(function(){clearTimeout(guard);NIM.busy=false;nimboCtx();drain()});
+}
+W.nimboSend=function(text){text=String(text==null?'':text).trim();if(!text)return Promise.resolve();NIM.q.push(text);drain();return Promise.resolve()};
+function doSend(){var i=$('#aiInput');if(!i)return;var t=i.value.trim();if(!t){i.focus();return}i.value='';W.nimboSend(t)}
+function go(act,p){
+  try{
+    if(act==='nav'){if(typeof W.showSection==='function')W.showSection(p);return}
+    if(act==='refresh'){W.nsRefreshNow();return}
+    if(act==='help'){addMsg('ai',helpAns().html,helpAns().acts);return}
+    if(act==='card'){if(typeof W.nsOpenWhatsAppShare==='function')W.nsOpenWhatsAppShare();return}
+    if(act==='radar'){
+      if(typeof W.showSection==='function')W.showSection('sec-mapa');
+      setTimeout(function(){try{var r=W.NS&&W.NS.radar;if(r&&!r.active)r.toggle();var pn=$('#nsRadarPanel');if(pn&&pn.scrollIntoView)pn.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},500);return;
+    }
+    if(act==='map'){
+      var a=String(p).split(':'),z=ZONES[a[0]]||ZONES.pasaje;
+      if(typeof W.showSection==='function')W.showSection('sec-mapa');
+      setTimeout(function(){try{W.NS&&W.NS.map&&W.NS.map();if(W.NS&&W.NS.m){W.NS.m.invalidateSize(true);W.NS.m.setView([z.la,z.lo],z.z,{animate:true})}
+        if(a[1]){var bt=$('#nsQf button[data-q="'+a[1]+'"]');if(bt)bt.click()}}catch(e){}},400);return;
+    }
+  }catch(e){}
+}
+function nimboCtx(){
+  var el=$('#nimboCtx');if(!el)return;var c=curCity(),rec=readCache(keyOf(c.lat,c.lon));
+  if(!rec){el.textContent='📍 '+c.name+' · leyendo clima en vivo…';return}
+  var s=summarize(rec.d);el.textContent='📍 '+c.name+' · '+s.t+'°C · '+s.mm.toFixed(1)+' mm/h · '+s.p6+'% · act. '+clock(rec.ts).replace(/:\d\d\s/,' ');
+}
+function initNimbo(){
+  var b=box(),inp=$('#aiInput');if(!b||!inp)return;
+  origAppend=W.appendMessage;
+  LEG=W.processNimboAIQuery;
+  var router=function(sender,html){if(cap){if(!cap.dead)cap.out.push([sender,html]);return}return (origAppend||raw).call(W,sender,html)};
+  W.__nimboRouter=router;W.appendMessage=router;
+  /* addMsg debe escribir con la función original para no ser capturado */
+  origAppend=origAppend||raw;
+  W.processNimboAIQuery=W.nimboSend;
+  W.handleChatSubmit=function(e){if(e&&e.preventDefault)e.preventDefault();doSend()};
+  W.quickAsk=function(t){if(typeof W.showSection==='function')W.showSection('sec-ai');W.nimboSend(t)};
+  var form=inp.closest('form');
+  if(form){form.removeAttribute('onsubmit');form.addEventListener('submit',function(e){e.preventDefault();doSend()});
+    var btn=form.querySelector('[type=submit]');if(btn)btn.addEventListener('click',function(e){e.preventDefault();doSend()})}
+  inp.removeAttribute('required');
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();doSend()}});
+  if(!$('#nimboQuick')){
+    var chips=D.createElement('div');chips.id='nimboQuick';chips.className='nimbo-chips';
+    ['¿Va a llover hoy?','¿A qué hora hay ventana seca?','¿Cómo están colegios y calles?','¿Puedo salir en moto/entrenar?','Estado de playas y ríos','Resumen de la semana'].forEach(function(t){
+      var bt=D.createElement('button');bt.type='button';bt.className='nimbo-chip';bt.textContent=t;bt.addEventListener('click',function(){W.nimboSend(t)});chips.appendChild(bt)});
+    (form||inp).parentNode.insertBefore(chips,form||inp);
+  }
+  if(!$('#nimboTools')){
+    var tools=D.createElement('div');tools.id='nimboTools';
+    tools.innerHTML='<span id="nimboCtx">📍 …</span><button type="button" id="nimboClearBtn">🗑 Limpiar chat</button>';
+    b.parentNode.insertBefore(tools,b);
+    $('#nimboClearBtn').addEventListener('click',function(){
+      NIM.q=[];NIM.hist=[];try{sessionStorage.removeItem(NIM.KEY)}catch(e){}
+      while(b.children.length>1)b.removeChild(b.lastChild);
+    });
+  }
+  b.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-nimbo-act]');if(t)go(t.getAttribute('data-nimbo-act'),t.getAttribute('data-p')||'')});
+  try{var h=JSON.parse(sessionStorage.getItem(NIM.KEY)||'[]');if(Array.isArray(h)&&h.length){NIM.hist=h.slice(-40);h.slice(-40).forEach(function(m){raw(m.s,m.h)})}}catch(e){}
+  nimboCtx();setInterval(nimboCtx,30000);
+}
+
+/* ───────────────────────── arranque ───────────────────────── */
+function boot(){
+  wrapLCW();ensureBar();initMapWatch();initNimbo();
+  var c=(W.NS&&W.NS.city)?{name:W.NS.city[0],lat:W.NS.city[1],lon:W.NS.city[2]}:ACTIVE;
+  try{if(typeof nsLastCity!=='undefined'&&nsLastCity&&nsLastCity.lat!=null)c={name:nsLastCity.name,lat:nsLastCity.lat,lon:nsLastCity.lon}}catch(e){}
+  setActive(c.name,c.lat,c.lon);
+  try{var r0=readCache(keyOf(ACTIVE.lat,ACTIVE.lon));
+    if(r0&&Date.now()-r0.ts<30*60e3&&typeof W.nsRenderVerdict==='function'&&typeof W.nsSnapshot==='function'){W.nsRenderVerdict(ACTIVE.name+', Ecuador',W.nsSnapshot(r0.d));stamp(!!r0.d._stale,r0.ts)}}catch(e){}
+  /* pre-carga en paralelo: ciudad activa + Pasaje + Machala */
+  Promise.all([getWx(ACTIVE.lat,ACTIVE.lon,8000),getWx(-3.3256,-79.8069,8000),getWx(-3.2581,-79.9554,8000)]).then(function(){
+    var rec=readCache(keyOf(ACTIVE.lat,ACTIVE.lon));if(rec)stamp(!!rec.d._stale,rec.d._stale?rec.d._staleTs:rec.ts);nimboCtx();
+  }).catch(function(){});
+}
+wrapLCW();
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
+W.addEventListener('load',function(){wrapLCW();ensureBar();var rec=readCache(keyOf(ACTIVE.lat,ACTIVE.lon));if(rec)stamp(!!rec.d._stale,rec.d._stale?rec.d._staleTs:rec.ts)});
+})();
+
+;(function(){document.addEventListener('keydown',function(e){var t=e.target;if(e.key==='Enter'&&t&&(t.id==='nsPw'||t.id==='nsEm')&&window.NS&&NS.sign){e.preventDefault();NS.sign(0)}})})();
+</script>
 </body>
 </html>
